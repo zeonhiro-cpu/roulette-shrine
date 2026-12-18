@@ -3,48 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#93263d">
-  <title>カシオレのルーレット</title>
+  <meta name="theme-color" content="#7c2759">
+  <title>カシスオレンジのルーレット</title>
   <link rel="stylesheet" href="style-v6.css">
-  <link rel="stylesheet" href="roulette-v14.css">
+  <link rel="stylesheet" href="roulette-v15.css">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="roulette-art-v13.js"></script>
+  <script defer src="roulette-art-v15.js"></script>
   <script defer src="roulette-core-v14.js"></script>
-  <script defer src="roulette-app-v13.js"></script>
+  <script defer src="roulette-app-v15.js"></script>
 </head>
 <body class="roulette-body">
   <main class="roulette-shell">
     <div class="roulette-scene">
-      <header class="roulette-brand">
-        <div class="brand-kicker">カシオレ 🍊</div>
-        <h1>ルーレット</h1>
-        
-      </header>
+      <h1 class="sr-only">カシオレ ルーレット</h1>
       <section id="wheel-screen" class="roulette-main">
-        <div class="host-row">
-          <div class="host-visual">
-            <img class="mascot-art host-art" id="host-art" src="roulette-outfit-01.webp" alt="ルーレットを見守るカシオレと猫" width="1280" height="800">
-            <div id="doki-overlay" class="doki-overlay" aria-hidden="true" hidden>
-              <span class="doki-word">ドキドキっ♡</span>
-              <span class="doki-heart h1">♥</span><span class="doki-heart h2">♡</span>
-              <span class="doki-heart h3">♥</span><span class="doki-heart h4">♡</span>
-              <span class="doki-heart h5">♥</span><span class="doki-heart h6">♥</span>
+        <div class="portrait-stage">
+          <img class="portrait-backdrop" src="roulette-stage-cassis-orange-v15.webp" width="1080" height="2400" alt="" fetchpriority="high" draggable="false">
+          <div class="wheel-seat">
+            <div class="cassis-wheel">
+              <canvas id="wheel" width="1000" height="1000" aria-label="抽選項目を表示するルーレット"></canvas>
+              <div class="wheel-sheen" aria-hidden="true"></div>
+              <img class="cassis-hub" src="roulette-hub-cassis-orange-v15.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
             </div>
+
           </div>
-          <p id="spin-message" class="host-message" aria-live="polite">ルーレットを回そう！</p>
-        </div>
-        <div class="wheel-layout">
-          <div class="wheel-outer">
-            <div class="wheel-inner">
-              <canvas id="wheel" width="800" height="800" aria-label="抽選項目を表示するルーレット"></canvas>
-              <div class="wheel-hub" aria-hidden="true">✿</div>
-            </div>
+          <img class="pointer-art" src="roulette-stage-cassis-orange-v15.webp" alt="" width="1080" height="2400" aria-hidden="true" draggable="false">
+          <div class="watch-shadow" aria-hidden="true"></div>
+          <img class="watch-group" id="host-art" src="roulette-watch-01-v15.webp" alt="ルーレットを見守るカシスオレンジと猫" width="980" height="790" draggable="false">
+          <div id="doki-overlay" class="doki-overlay" aria-hidden="true" hidden>
+            <span class="doki-word">ドキドキっ♡</span>
+            <span class="doki-heart h1">♥</span><span class="doki-heart h2">♡</span>
+            <span class="doki-heart h3">♥</span><span class="doki-heart h4">♡</span>
+            <span class="doki-heart h5">♥</span><span class="doki-heart h6">♥</span>
           </div>
-          <div class="wheel-pointer" aria-hidden="true"></div>
+          <p id="spin-message" class="sr-only" aria-live="polite">ルーレットを回そう！</p>
+          <p id="landed-name" class="landed-name" aria-hidden="true" hidden></p>
+          <button class="primary-button spin-button portrait-spin" id="spin-button" disabled>ルーレットを回す</button>
         </div>
         <p id="wheel-status" role="status" class="wheel-status">設定を読み込んでいます…</p>
-        <button class="primary-button spin-button" id="spin-button" disabled>ルーレットを回す</button>
         <button id="reload-button" class="sub-button" hidden>設定を再読み込み</button>
         <section class="probability-card" aria-label="抽選項目と確率">
           <div class="probability-title"><h2>抽選項目</h2><span id="prob-mode">均等抽選</span></div>
@@ -67,7 +64,7 @@
         <button id="again-button" class="primary-button">もう一度回す</button>
         <button id="back-button" class="sub-button">ルーレットに戻る</button>
       </section>
-      <footer><span>カシオレ · Ver.1.4</span><a href="admin.html">管理画面</a></footer>
+      <footer><span>カシオレ · Ver.1.5</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>
