@@ -1,4 +1,4 @@
-# omikuji-shrine
-カシオレ巫女のおみくじ神社
+# roulette-shrine
+カシオレのルーレット
 
-デザイン更新 Ver.2.0
+デザイン更新 Ver.1.3
