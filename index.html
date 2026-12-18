@@ -4,32 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#93263d">
-  <title>カシオレ巫女の開運ルーレット</title>
+  <title>カシオレのルーレット</title>
   <link rel="stylesheet" href="style-v6.css">
-  <link rel="stylesheet" href="roulette-v1.css">
+  <link rel="stylesheet" href="roulette-v11.css">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="effects-v65.js"></script>
+  <script defer src="roulette-art-v12.js"></script>
   <script defer src="roulette-core-v1.js"></script>
-  <script defer src="roulette-app-v1.js"></script>
+  <script defer src="roulette-app-v11.js"></script>
 </head>
 <body class="roulette-body">
   <main class="roulette-shell">
     <div class="roulette-scene">
       <header class="roulette-brand">
-        <div class="brand-kicker">カシオレ巫女神社</div>
-        <h1>開運ルーレット</h1>
-        <p>くるくる回して、今日のご縁を見つけよう♪</p>
+        <div class="brand-kicker">カシオレ 🍊</div>
+        <h1>ルーレット</h1>
+        
       </header>
       <section id="wheel-screen" class="roulette-main">
         <div class="host-row">
-          <img src="miko-home.webp" alt="カシオレ巫女" width="90" height="90">
-          <div><p class="host-name">カシオレ巫女</p><p id="spin-message" class="host-message" aria-live="polite">ルーレットを回そう！</p></div>
+          <img class="mascot-art host-art" id="host-art" src="roulette-outfit-01.webp" alt="ルーレットを見守るカシオレと猫" width="1280" height="800">
+          <p id="spin-message" class="host-message" aria-live="polite">ルーレットを回そう！</p>
         </div>
         <div class="wheel-layout">
           <div class="wheel-outer">
             <div class="wheel-inner">
-              <canvas id="wheel" width="800" height="800" aria-label="当選項目を表示するルーレット"></canvas>
+              <canvas id="wheel" width="800" height="800" aria-label="抽選項目を表示するルーレット"></canvas>
               <div class="wheel-hub" aria-hidden="true">✿</div>
             </div>
           </div>
@@ -46,12 +46,12 @@
       </section>
       <section id="roulette-result" class="roulette-result" aria-live="polite" hidden>
         <div id="effect-particles" aria-hidden="true"></div>
-        <img class="mascot-art" id="result-art" width="1280" height="800" decoding="async" alt="カシオレ巫女">
+        <img class="mascot-art" id="result-art" width="1280" height="800" decoding="async" alt="カシオレと猫">
         <div class="result-sparkle" id="result-sparkle"></div>
         <div class="result-paper">
-          <div class="result-label">当選結果</div><h2 id="result-name"></h2>
+          <div class="result-label">抽選結果</div><h2 id="result-name"></h2>
           <p id="result-prob" class="result-prob"></p>
-          <div class="seal">カシオレ巫女神社</div>
+          <div class="seal">カシオレ</div>
         </div>
         <div id="reward-card" class="reward-card" hidden>
           <div class="reward-heading">🎁 配信特典</div><p id="reward-name"></p>
@@ -59,7 +59,7 @@
         <button id="again-button" class="primary-button">もう一度回す</button>
         <button id="back-button" class="sub-button">ルーレットに戻る</button>
       </section>
-      <footer><span>カシオレ巫女神社 · Ver.1.0</span><a href="admin.html">管理画面</a></footer>
+      <footer><span>カシオレ · Ver.1.2</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>

@@ -1,0 +1,62 @@
+:root{--ink:#4c2b38;--wine:#8f2440;--rose:#cc557d;--gold:#d7ad5c;--paper:#fff8ed}
+body.roulette-body{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#f4c7d4,#f9e5ce 65%,#efded2);color:var(--ink)}
+.roulette-shell{max-width:570px;margin:0 auto;padding:12px}
+.roulette-scene{border:4px solid #d8ad68;border-radius:26px;background:linear-gradient(170deg,#fff6ee,#ffe6ea 52%,#fff3dd);box-shadow:0 15px 45px #78435525;overflow:hidden}
+.roulette-brand{padding:20px 12px 10px;text-align:center;background:radial-gradient(ellipse at top,#ffbfce90,transparent 80%)}
+.roulette-brand .brand-kicker{font-size:12px;letter-spacing:.22em;color:#a9475e}
+.roulette-brand h1{margin:8px 0 4px;font-family:"Kaisei Decol",serif;font-size:clamp(28px,7.6vw,45px);line-height:1.25;color:var(--wine);text-shadow:1px 2px #f6d496}
+.roulette-brand p{font-size:12px;margin:8px 0 0;color:#8b5a63}
+.roulette-main,.roulette-result{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 15px 22px}
+.host-row{width:100%;display:flex;align-items:center;gap:10px;background:#fff9f5;border:1px solid #e8bdac;border-radius:16px;padding:8px 12px;box-shadow:0 3px 12px #9c4b4d0c}
+.host-row img{width:66px;height:66px;object-fit:cover;object-position:center 35%;border-radius:13px;border:2px solid #e4b572}
+.host-name{margin:0 0 3px;font-size:11px;font-weight:800;color:#a06a6e;letter-spacing:.04em}
+.host-message{font-weight:700;font-size:15px;margin:0;line-height:1.5}
+.wheel-layout{width:min(100%,425px);position:relative;aspect-ratio:1;display:grid;place-items:center;padding:11px}
+.wheel-outer{position:relative;width:100%;height:100%;border-radius:50%;padding:11px;background:repeating-conic-gradient(from 0deg,#ffe5a3 0 4deg,#c98d3e 4deg 12deg,#f5c66d 12deg 15deg,#d69d47 15deg 24deg);box-shadow:0 13px 23px #8f42584f,0 0 0 2px #b67d34,inset 0 0 0 2px #ffedb9;display:grid;place-items:center}
+.wheel-inner{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:50%;box-shadow:0 0 0 3px #944055,inset 0 0 8px #6d2f2f40;background:#f8cfd8}
+#wheel{display:block;width:100%;height:100%;border-radius:50%;transform:rotate(0deg);will-change:transform}
+.wheel-pointer{position:absolute;z-index:3;left:50%;top:0;transform:translateX(-50%);width:37px;height:50px;clip-path:polygon(4% 0%,96% 0%,88% 46%,50% 100%,12% 46%);background:linear-gradient(90deg,#a52a3e,#ed648b 47%,#aa293f);filter:drop-shadow(0 2px 3px #692837);border-top:5px solid #ffe0a0}
+.wheel-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:17%;aspect-ratio:1;display:grid;place-items:center;color:#a83d58;font-size:clamp(18px,5vw,32px);border:4px double #d0a04a;border-radius:50%;background:radial-gradient(circle,#fffbe9,#f6ca80);box-shadow:0 2px 9px #70402b50;pointer-events:none}
+.wheel-status{margin:0;min-height:1.5em;font-size:13px;color:#975045;text-align:center}
+.spin-button{min-height:60px;width:100%;max-width:100%;font-size:20px;letter-spacing:.06em;background:linear-gradient(#d75377,#a3294d);border-color:#f2d17f;box-shadow:0 4px 0 #792c42,0 7px 18px #b34c6b35}
+.probability-card{width:100%;padding:15px;border:1px solid #e6bfa9;border-radius:17px;background:#fffaf4;box-shadow:0 3px 12px #9f665110}
+.probability-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.probability-title h2{font-size:15px;margin:0;color:#8f2440}
+#prob-mode{font-size:12px;color:#8b5969;font-weight:700}
+#probabilities{list-style:none;padding:0;margin:0}
+#probabilities li{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0e2db;font-size:13px}
+#probabilities li:last-child{border:0}
+#probabilities .number{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;font-size:11px;color:#fff;font-weight:800}
+#probabilities .item-label{overflow-wrap:anywhere;font-weight:700}
+#probabilities .percentage{font-variant-numeric:tabular-nums;color:#8f2440;font-weight:800}
+#probabilities .zero{opacity:.65}
+.probability-card .small-note{font-size:11px;line-height:1.5;color:#8a6b64;margin:8px 0 0}
+.roulette-result{position:relative;isolation:isolate}
+.roulette-result .mascot-art{width:100%;max-width:100%;aspect-ratio:16/10;object-fit:contain;height:auto}
+.roulette-result .result-paper,.roulette-result .reward-card{width:100%;max-width:100%}
+.roulette-result #result-name{font-size:clamp(28px,8vw,48px);line-height:1.3}
+.roulette-result .result-prob{font-size:12px;color:#987466}
+.roulette-scene footer{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #ebcfb6;padding:14px 16px;color:#9a7b70;font-size:11px}
+.roulette-scene footer a{color:#8f2440;text-decoration:underline}
+.roulette-admin .admin-heading h1{font-size:clamp(28px,7vw,38px)}
+.mode-fieldset{border:1px solid #d6b36c;border-radius:12px;padding:12px;margin:15px 0;background:#fff5e6}
+.mode-fieldset legend{font-weight:800;color:#8f2440;font-size:14px;padding:0 5px}
+.mode-fieldset label{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:14px}
+.mode-fieldset input[type=radio]{width:auto;margin:4px 0 0;flex-shrink:0;accent-color:#a3294d}
+.mode-fieldset small{display:block;font-size:11px;font-weight:400;color:#8b6a54}
+.roulette-admin .prob-input:disabled{color:#67545a;background:#f1ebe6;opacity:1}
+.roulette-admin .equal-readout{display:block;margin-top:4px;padding:12px 5px;background:#f1ebe6;border:1px solid #dccfc5;border-radius:9px;height:43px;font-size:13px;text-align:center;white-space:nowrap}
+#even-button{font-size:12px;min-height:40px;margin:0 0 8px}
+@media(max-width:370px){.roulette-shell{padding:5px}.roulette-main,.roulette-result{padding-left:10px;padding-right:10px}.wheel-layout{padding:7px}.wheel-outer{padding:8px}.wheel-pointer{width:30px;height:41px}}
+
+/* V1.1: show the complete illustration, with no crop on narrow phones. */
+.host-row{padding:0;display:flex;flex-direction:column;gap:0;overflow:hidden;background:#fff9f5}
+.host-row img.host-art{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:16/10;object-fit:contain;object-position:center;border:0;border-radius:0;box-shadow:none;margin:0}
+.host-row .host-message{padding:8px 10px;text-align:center;width:100%;font-size:14px}
+.roulette-brand{padding:13px 12px 7px}
+.roulette-brand h1{margin:3px 0 4px}
+.roulette-main{gap:10px}
+.roulette-admin .fortune-row{grid-template-columns:minmax(0,1fr) 100px 60px;gap:8px;align-items:end}
+.roulette-admin .fortune-row .delete-button{grid-column:3;grid-row:1}
+.roulette-admin .fortune-row .reward-field{grid-column:1/-1;grid-row:2}
+@media(max-width:370px){.roulette-admin .fortune-row{grid-template-columns:minmax(0,1fr) 86px 48px;gap:5px}}

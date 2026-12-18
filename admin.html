@@ -6,19 +6,18 @@
   <meta name="theme-color" content="#8f1d24">
   <title>ルーレット設定 | 管理者</title>
   <link rel="stylesheet" href="style-v6.css">
-  <link rel="stylesheet" href="roulette-v1.css">
+  <link rel="stylesheet" href="roulette-v11.css">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="effects-v65.js"></script>
   <script defer src="roulette-core-v1.js"></script>
-  <script defer src="roulette-admin-v1.js"></script>
+  <script defer src="roulette-admin-v11.js"></script>
 </head>
 <body class="roulette-admin">
   <main class="admin-shell">
     <header class="admin-heading">
-      <div class="brand-kicker">⛩ カシオレ巫女神社 ⛩</div>
+      <div class="brand-kicker">カシオレ 🍊</div>
       <h1>ルーレット設定</h1>
-      <p>管理者専用ページ · Ver.1.0</p>
+      <p>管理者専用ページ · Ver.1.2</p>
     </header>
     <section id="setup-warning" class="notice" hidden>
       Supabaseの接続設定がまだありません。おみくじアプリと同じ接続情報を使って <code>config.js</code> を設定してください。
@@ -35,7 +34,7 @@
     </section>
     <section id="settings-panel" class="panel" hidden>
       <div class="settings-top">
-        <div><h2>ルーレット・演出・配信特典</h2><p class="muted">項目名・確率・演出・配信特典を設定します。</p></div>
+        <div><h2>ルーレット・配信特典</h2><p class="muted">項目名・確率・配信特典を設定します。演出は全項目で共通のランダム表示です。</p></div>
         <div><p class="muted tiny" id="account-display"></p><button id="logout-button" class="sub-button">ログアウト</button></div>
       </div>
       <fieldset class="mode-fieldset">
