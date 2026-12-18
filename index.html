@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#93263d">
   <title>カシオレのルーレット</title>
   <link rel="stylesheet" href="style-v6.css">
-  <link rel="stylesheet" href="roulette-v11.css">
+  <link rel="stylesheet" href="roulette-v13.css">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="roulette-art-v12.js"></script>
+  <script defer src="roulette-art-v13.js"></script>
   <script defer src="roulette-core-v1.js"></script>
-  <script defer src="roulette-app-v11.js"></script>
+  <script defer src="roulette-app-v13.js"></script>
 </head>
 <body class="roulette-body">
   <main class="roulette-shell">
@@ -23,7 +23,15 @@
       </header>
       <section id="wheel-screen" class="roulette-main">
         <div class="host-row">
-          <img class="mascot-art host-art" id="host-art" src="roulette-outfit-01.webp" alt="ルーレットを見守るカシオレと猫" width="1280" height="800">
+          <div class="host-visual">
+            <img class="mascot-art host-art" id="host-art" src="roulette-outfit-01.webp" alt="ルーレットを見守るカシオレと猫" width="1280" height="800">
+            <div id="doki-overlay" class="doki-overlay" aria-hidden="true" hidden>
+              <span class="doki-word">ドキドキっ♡</span>
+              <span class="doki-heart h1">♥</span><span class="doki-heart h2">♡</span>
+              <span class="doki-heart h3">♥</span><span class="doki-heart h4">♡</span>
+              <span class="doki-heart h5">♥</span><span class="doki-heart h6">♥</span>
+            </div>
+          </div>
           <p id="spin-message" class="host-message" aria-live="polite">ルーレットを回そう！</p>
         </div>
         <div class="wheel-layout">
@@ -59,7 +67,7 @@
         <button id="again-button" class="primary-button">もう一度回す</button>
         <button id="back-button" class="sub-button">ルーレットに戻る</button>
       </section>
-      <footer><span>カシオレ · Ver.1.2</span><a href="admin.html">管理画面</a></footer>
+      <footer><span>カシオレ · Ver.1.3</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>
