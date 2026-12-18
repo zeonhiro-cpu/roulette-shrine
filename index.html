@@ -3,73 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#8f1d24">
-  <title>カシオレ巫女のおみくじ神社</title>
+  <meta name="theme-color" content="#93263d">
+  <title>カシオレ巫女の開運ルーレット</title>
   <link rel="stylesheet" href="style-v6.css">
-  <link rel="preload" as="image" href="miko-doki-v61.webp">
+  <link rel="stylesheet" href="roulette-v1.css">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="effects-v65.js"></script>
-  <script defer src="app-v65.js"></script>
-  <style>
-    .draw-stage{position:relative}
-    #doki-text{position:absolute;z-index:2;left:4%;top:5%;margin:0;padding:3px 10px 5px;
-      font-family:"Kaisei Decol","Noto Sans JP",sans-serif;font-weight:900;
-      font-size:clamp(18px,5.4vw,29px);line-height:1.3;letter-spacing:.02em;
-      color:#c72b6b;background:#fff1f6ed;border:2px solid #f4a7c2;border-radius:16px;
-      box-shadow:0 3px 12px #b62f5266;transform:rotate(-5deg);
-      animation:doki-pulse .6s ease-in-out infinite alternate;pointer-events:none}
-    #doki-text[hidden]{display:none!important}
-    @keyframes doki-pulse{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(-5deg) scale(1.07)}}
-    @media(prefers-reduced-motion:reduce){#doki-text{animation:none}}
-  </style>
+  <script defer src="roulette-core-v1.js"></script>
+  <script defer src="roulette-app-v1.js"></script>
 </head>
-<body>
-  <main class="app-shell">
-    <div class="scene">
-      <div class="sky"><span>✦</span><span>✧</span><span>✦</span></div>
-      
-      
-      <div class="sakura sakura-a">🌸</div><div class="sakura sakura-b">🌸</div>
-      <header class="brand">
-        <div class="brand-kicker">⛩ カシオレ巫女神社 ⛩</div>
-        <h1>おみくじ</h1>
-        <p>今日のあなたに、しあわせのご縁を。</p>
+<body class="roulette-body">
+  <main class="roulette-shell">
+    <div class="roulette-scene">
+      <header class="roulette-brand">
+        <div class="brand-kicker">カシオレ巫女神社</div>
+        <h1>開運ルーレット</h1>
+        <p>くるくる回して、今日のご縁を見つけよう♪</p>
       </header>
-
-      <section id="home" class="screen active">
-        <div class="mascot-wrap" aria-label="猫耳の巫女さん">
-          <img class="mascot-art" src="miko-home.webp" alt="赤と白の巫女服のカシオレ">
-          
+      <section id="wheel-screen" class="roulette-main">
+        <div class="host-row">
+          <img src="miko-home.webp" alt="カシオレ巫女" width="90" height="90">
+          <div><p class="host-name">カシオレ巫女</p><p id="spin-message" class="host-message" aria-live="polite">ルーレットを回そう！</p></div>
         </div>
-        <button id="draw-button" class="primary-button">🌸 おみくじを引く 🌸</button>
-        <p id="load-error" role="alert"></p><p class="small-note">心をこめて、ひとつお選びします。</p>
+        <div class="wheel-layout">
+          <div class="wheel-outer">
+            <div class="wheel-inner">
+              <canvas id="wheel" width="800" height="800" aria-label="当選項目を表示するルーレット"></canvas>
+              <div class="wheel-hub" aria-hidden="true">✿</div>
+            </div>
+          </div>
+          <div class="wheel-pointer" aria-hidden="true"></div>
+        </div>
+        <p id="wheel-status" role="status" class="wheel-status">設定を読み込んでいます…</p>
+        <button class="primary-button spin-button" id="spin-button" disabled>ルーレットを回す</button>
+        <button id="reload-button" class="sub-button" hidden>設定を再読み込み</button>
+        <section class="probability-card" aria-label="抽選項目と確率">
+          <div class="probability-title"><h2>抽選項目</h2><span id="prob-mode">均等抽選</span></div>
+          <ol id="probabilities"></ol>
+          <p id="prob-note" class="small-note"></p>
+        </section>
       </section>
-
-      <section id="drawing" class="screen" aria-live="polite">
-        <div class="draw-stage"><img id="draw-art" class="mascot-art" src="miko-draw.webp" alt="神社で鈴を振るカシオレ巫女"><span id="doki-text" hidden aria-hidden="true">ドキドキ…♡</span></div>
-        <h2 id="draw-title" class="draw-title">運勢を占っています…</h2>
-        <p id="draw-note" class="small-note">鈴の音に願いをこめて</p>
-      </section>
-
-      <section id="result" class="screen" aria-live="polite"><div id="effect-particles" aria-hidden="true"></div>
-        <img id="result-art" class="mascot-art" width="1280" height="800" decoding="async" alt="おみくじの結果を伝えるカシオレ巫女">
-        <div class="result-sparkle">✦ ✧ ✦</div>
+      <section id="roulette-result" class="roulette-result" aria-live="polite" hidden>
+        <div id="effect-particles" aria-hidden="true"></div>
+        <img class="mascot-art" id="result-art" width="1280" height="800" decoding="async" alt="カシオレ巫女">
+        <div class="result-sparkle" id="result-sparkle"></div>
         <div class="result-paper">
-          <div class="result-label">あなたの今日の運勢は…</div>
-          <h2 id="result-name">大吉</h2>
-          <p id="result-message">素敵な一日になりますように。</p>
+          <div class="result-label">当選結果</div><h2 id="result-name"></h2>
+          <p id="result-prob" class="result-prob"></p>
           <div class="seal">カシオレ巫女神社</div>
         </div>
         <div id="reward-card" class="reward-card" hidden>
-          <div class="reward-heading"><span aria-hidden="true">🎁</span> 配信特典</div>
-          <p id="reward-name"></p>
+          <div class="reward-heading">🎁 配信特典</div><p id="reward-name"></p>
         </div>
-        <div class="result-mascot"><span>おめでとうございます♪</span></div>
-        <button id="again-button" class="primary-button">もう一度引く</button>
-        <button id="home-button" class="sub-button">最初の画面へ</button>
+        <button id="again-button" class="primary-button">もう一度回す</button>
+        <button id="back-button" class="sub-button">ルーレットに戻る</button>
       </section>
-      <footer>© カシオレ巫女神社 · Ver.6.5</footer>
+      <footer><span>カシオレ巫女神社 · Ver.1.0</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>

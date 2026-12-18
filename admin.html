@@ -4,22 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8f1d24">
-  <title>おみくじ設定 | 管理者</title>
+  <title>ルーレット設定 | 管理者</title>
   <link rel="stylesheet" href="style-v6.css">
+  <link rel="stylesheet" href="roulette-v1.css">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="effects-v65.js"></script>
-  <script defer src="admin-v65.js"></script>
+  <script defer src="roulette-core-v1.js"></script>
+  <script defer src="roulette-admin-v1.js"></script>
 </head>
-<body>
+<body class="roulette-admin">
   <main class="admin-shell">
     <header class="admin-heading">
       <div class="brand-kicker">⛩ カシオレ巫女神社 ⛩</div>
-      <h1>おみくじ設定</h1>
-      <p>管理者専用ページ · Ver.6.5</p>
+      <h1>ルーレット設定</h1>
+      <p>管理者専用ページ · Ver.1.0</p>
     </header>
     <section id="setup-warning" class="notice" hidden>
-      Supabaseの接続設定がまだありません。READMEの手順に沿って <code>config.js</code> を設定してください。
+      Supabaseの接続設定がまだありません。おみくじアプリと同じ接続情報を使って <code>config.js</code> を設定してください。
     </section>
     <section id="login-panel" class="panel">
       <h2>管理者ログイン</h2>
@@ -33,11 +35,17 @@
     </section>
     <section id="settings-panel" class="panel" hidden>
       <div class="settings-top">
-        <div><h2>おみくじ・演出・配信特典</h2><p class="muted">確率は0.1%単位で合計100.0%。配信特典は空欄なら表示しません。</p></div>
+        <div><h2>ルーレット・演出・配信特典</h2><p class="muted">項目名・確率・演出・配信特典を設定します。</p></div>
         <div><p class="muted tiny" id="account-display"></p><button id="logout-button" class="sub-button">ログアウト</button></div>
       </div>
+      <fieldset class="mode-fieldset">
+        <legend>抽選方式</legend>
+        <label><input id="mode-equal" type="radio" name="draw-mode" value="equal" checked><span>均等抽選（初期設定）<small>項目数に応じて全項目を厳密に同じ確率にします。</small></span></label>
+        <label><input id="mode-weighted" type="radio" name="draw-mode" value="weighted"><span>個別確率設定<small>0.1%単位で調整できます。公開画面にも確率を表示します。</small></span></label>
+      </fieldset>
+      <button id="even-button" class="sub-button" hidden>個別確率を均等に近い値に戻す</button>
       <div id="rows" class="fortune-rows"></div>
-      <button id="add-button" class="add-button">＋ 結果を追加</button>
+      <button id="add-button" class="add-button">＋ 項目を追加</button>
       <div class="total-box">
         <span>確率の合計</span><strong id="total">0.0%</strong>
         <p id="validation" class="status" aria-live="polite">設定を確認してください。</p>
@@ -46,7 +54,7 @@
       <p id="save-status" class="status" aria-live="polite"></p>
       <p class="muted tiny">※公開ページの設定は、保存後に全利用者へ反映されます。</p>
     </section>
-    <p class="back-link"><a href="./">← おみくじページへ戻る</a></p>
+    <p class="back-link"><a href="./">← ルーレットへ戻る</a></p>
   </main>
 </body>
 </html>
