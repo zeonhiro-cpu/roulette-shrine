@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#7c2759">
   <title>カシスオレンジのルーレット</title>
   <link rel="stylesheet" href="style-v6.css">
-  <link rel="stylesheet" href="roulette-v16.css">
-  <link rel="preload" as="image" href="roulette-result-wheel-v16.webp">
+  <link rel="stylesheet" href="roulette-v18.css">
+  <link rel="preload" as="image" href="roulette-o01-mobile-01.webp">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="roulette-art-v15.js"></script>
+  <script defer src="roulette-art-v18.js"></script>
   <script defer src="roulette-core-v14.js"></script>
   <script defer src="roulette-sound-v17.js"></script>
-  <script defer src="roulette-app-v16.js"></script>
+  <script defer src="roulette-app-v18.js"></script>
 </head>
 <body class="roulette-body">
   <main class="roulette-shell">
@@ -21,7 +21,7 @@
       <h1 class="sr-only">カシオレ ルーレット</h1>
       <section id="wheel-screen" class="roulette-main">
         <div class="portrait-stage">
-          <img class="portrait-backdrop" src="roulette-stage-cassis-orange-v15.webp" width="1080" height="2400" alt="" fetchpriority="high" draggable="false">
+          <img class="portrait-backdrop" src="roulette-stage-cassis-orange-v18.webp" width="1080" height="2220" alt="" fetchpriority="high" draggable="false">
           <div class="wheel-seat">
             <div class="cassis-wheel">
               <canvas id="wheel" width="1000" height="1000" aria-label="抽選項目を表示するルーレット"></canvas>
@@ -30,7 +30,7 @@
             </div>
 
           </div>
-          <img class="pointer-art" src="roulette-stage-cassis-orange-v15.webp" alt="" width="1080" height="2400" aria-hidden="true" draggable="false">
+          <img class="pointer-art" src="roulette-stage-cassis-orange-v18.webp" alt="" width="1080" height="2220" aria-hidden="true" draggable="false">
           <div class="watch-shadow" aria-hidden="true"></div>
           <img class="watch-group" id="host-art" src="roulette-watch-01-v15.webp" alt="ルーレットを見守るカシスオレンジと猫" width="980" height="790" draggable="false">
           <div id="doki-overlay" class="doki-overlay" aria-hidden="true" hidden>
@@ -52,25 +52,31 @@
         </section>
       </section>
       <section id="roulette-result" class="roulette-result" aria-live="polite" hidden>
-        <div id="effect-particles" aria-hidden="true"></div>
-        <div class="result-art-scene" id="result-art-scene" data-outfit="1">
-          <img class="mascot-art" id="result-art" width="1280" height="800" decoding="async" alt="カシオレと猫">
-          <img class="result-wheel-update" id="result-wheel-update" src="roulette-result-wheel-v16.webp" width="1280" height="800" alt="" aria-hidden="true" draggable="false">
-          <img class="result-wheel-hub" src="roulette-hub-cassis-orange-v15.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+        <div class="result-display" id="result-display" data-mirrored="false">
+          <div id="effect-particles" aria-hidden="true"></div>
+          <div id="result-art-scene" class="result-art-scene" data-outfit="1">
+            <img class="mascot-art" id="result-art" width="1080" height="1350" decoding="async" alt="カシオレと猫">
+            <div class="result-content">
+              <div class="result-sparkle" id="result-sparkle"></div>
+              <div class="result-paper">
+                <div class="result-label">抽選結果</div>
+                <h2 id="result-name"></h2>
+                <p id="result-prob" class="result-prob"></p>
+                <div class="seal">カシオレ</div>
+              </div>
+              <div id="reward-card" class="reward-card" hidden>
+                <div class="reward-heading">🎁 配信特典</div><p id="reward-name"></p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="result-sparkle" id="result-sparkle"></div>
-        <div class="result-paper">
-          <div class="result-label">抽選結果</div><h2 id="result-name"></h2>
-          <p id="result-prob" class="result-prob"></p>
-          <div class="seal">カシオレ</div>
+        <div class="result-actions">
+          <button id="again-button" class="primary-button">もう一度回す</button>
+          <button id="back-button" class="sub-button">ルーレットに戻る</button>
+          <button id="mirror-button" type="button" class="sub-button" aria-pressed="false" aria-controls="result-display">左右反転</button>
         </div>
-        <div id="reward-card" class="reward-card" hidden>
-          <div class="reward-heading">🎁 配信特典</div><p id="reward-name"></p>
-        </div>
-        <button id="again-button" class="primary-button">もう一度回す</button>
-        <button id="back-button" class="sub-button">ルーレットに戻る</button>
       </section>
-      <footer><span>カシオレ · Ver.1.7</span><a href="admin.html">管理画面</a></footer>
+      <footer><span>カシオレ · Ver.1.8</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>
