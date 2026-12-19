@@ -6,42 +6,47 @@
   <meta name="theme-color" content="#7c2759">
   <title>カシスオレンジのルーレット</title>
   <link rel="stylesheet" href="style-v6.css">
-  <link rel="stylesheet" href="roulette-v18.css">
+  <link rel="stylesheet" href="roulette-v19.css">
   <link rel="preload" as="image" href="roulette-o01-mobile-01.webp">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="roulette-art-v18.js"></script>
   <script defer src="roulette-core-v14.js"></script>
   <script defer src="roulette-sound-v17.js"></script>
-  <script defer src="roulette-app-v18.js"></script>
+  <script defer src="roulette-app-v19.js"></script>
 </head>
 <body class="roulette-body">
   <main class="roulette-shell">
     <div class="roulette-scene">
       <h1 class="sr-only">カシオレ ルーレット</h1>
-      <section id="wheel-screen" class="roulette-main">
+      <section id="wheel-screen" class="roulette-main" data-mirrored="false">
         <div class="portrait-stage">
-          <img class="portrait-backdrop" src="roulette-stage-cassis-orange-v18.webp" width="1080" height="2220" alt="" fetchpriority="high" draggable="false">
-          <div class="wheel-seat">
-            <div class="cassis-wheel">
-              <canvas id="wheel" width="1000" height="1000" aria-label="抽選項目を表示するルーレット"></canvas>
-              <div class="wheel-sheen" aria-hidden="true"></div>
-              <img class="cassis-hub" src="roulette-hub-cassis-orange-v15.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+          <div id="wheel-display" class="wheel-display">
+            <img class="portrait-backdrop" src="roulette-stage-cassis-orange-v18.webp" width="1080" height="2220" alt="" fetchpriority="high" draggable="false">
+            <div class="wheel-seat">
+              <div class="cassis-wheel">
+                <canvas id="wheel" width="1000" height="1000" aria-label="抽選項目を表示するルーレット"></canvas>
+                <div class="wheel-sheen" aria-hidden="true"></div>
+                <img class="cassis-hub" src="roulette-hub-cassis-orange-v15.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+              </div>
+  
             </div>
-
+            <img class="pointer-art" src="roulette-stage-cassis-orange-v18.webp" alt="" width="1080" height="2220" aria-hidden="true" draggable="false">
+            <div class="watch-shadow" aria-hidden="true"></div>
+            <img class="watch-group" id="host-art" src="roulette-watch-01-v15.webp" alt="ルーレットを見守るカシスオレンジと猫" width="980" height="790" draggable="false">
+            <div id="doki-overlay" class="doki-overlay" aria-hidden="true" hidden>
+              <span class="doki-word">ドキドキっ♡</span>
+              <span class="doki-heart h1">♥</span><span class="doki-heart h2">♡</span>
+              <span class="doki-heart h3">♥</span><span class="doki-heart h4">♡</span>
+              <span class="doki-heart h5">♥</span><span class="doki-heart h6">♥</span>
+            </div>
+            <p id="spin-message" class="sr-only" aria-live="polite">ルーレットを回そう！</p>
+            <p id="landed-name" class="landed-name" aria-hidden="true" hidden></p>
           </div>
-          <img class="pointer-art" src="roulette-stage-cassis-orange-v18.webp" alt="" width="1080" height="2220" aria-hidden="true" draggable="false">
-          <div class="watch-shadow" aria-hidden="true"></div>
-          <img class="watch-group" id="host-art" src="roulette-watch-01-v15.webp" alt="ルーレットを見守るカシスオレンジと猫" width="980" height="790" draggable="false">
-          <div id="doki-overlay" class="doki-overlay" aria-hidden="true" hidden>
-            <span class="doki-word">ドキドキっ♡</span>
-            <span class="doki-heart h1">♥</span><span class="doki-heart h2">♡</span>
-            <span class="doki-heart h3">♥</span><span class="doki-heart h4">♡</span>
-            <span class="doki-heart h5">♥</span><span class="doki-heart h6">♥</span>
+          <div class="portrait-actions">
+            <button class="primary-button spin-button portrait-spin" id="spin-button" disabled>ルーレットを回す</button>
+            <button class="sub-button portrait-mirror" id="wheel-mirror-button" type="button" aria-pressed="false" aria-controls="wheel-display">左右反転</button>
           </div>
-          <p id="spin-message" class="sr-only" aria-live="polite">ルーレットを回そう！</p>
-          <p id="landed-name" class="landed-name" aria-hidden="true" hidden></p>
-          <button class="primary-button spin-button portrait-spin" id="spin-button" disabled>ルーレットを回す</button>
         </div>
         <p id="wheel-status" role="status" class="wheel-status">設定を読み込んでいます…</p>
         <button id="reload-button" class="sub-button" hidden>設定を再読み込み</button>
@@ -76,7 +81,7 @@
           <button id="mirror-button" type="button" class="sub-button" aria-pressed="false" aria-controls="result-display">左右反転</button>
         </div>
       </section>
-      <footer><span>カシオレ · Ver.1.8</span><a href="admin.html">管理画面</a></footer>
+      <footer><span>カシオレ · Ver.1.9</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>
