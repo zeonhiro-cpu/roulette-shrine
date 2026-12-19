@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#7c2759">
   <title>カシスオレンジのルーレット</title>
   <link rel="stylesheet" href="style-v6.css">
-  <link rel="stylesheet" href="roulette-v19.css">
-  <link rel="preload" as="image" href="roulette-o01-mobile-01.webp">
+  <link rel="stylesheet" href="roulette-v20.css">
+  <link rel="preload" as="image" href="roulette-o01-portrait-01.webp">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="roulette-art-v18.js"></script>
+  <script defer src="roulette-art-v20.js"></script>
   <script defer src="roulette-core-v14.js"></script>
   <script defer src="roulette-sound-v17.js"></script>
-  <script defer src="roulette-app-v19.js"></script>
+  <script defer src="roulette-app-v20.js"></script>
 </head>
 <body class="roulette-body">
   <main class="roulette-shell">
@@ -56,12 +56,13 @@
           <p id="prob-note" class="small-note"></p>
         </section>
       </section>
-      <section id="roulette-result" class="roulette-result" aria-live="polite" hidden>
+      <section id="roulette-result" class="roulette-result" data-reward="no" aria-live="polite" hidden>
         <div class="result-display" id="result-display" data-mirrored="false">
           <div id="effect-particles" aria-hidden="true"></div>
           <div id="result-art-scene" class="result-art-scene" data-outfit="1">
             <img class="mascot-art" id="result-art" width="1080" height="1350" decoding="async" alt="カシオレと猫">
-            <div class="result-content">
+          </div>
+          <div class="result-content">
               <div class="result-sparkle" id="result-sparkle"></div>
               <div class="result-paper">
                 <div class="result-label">抽選結果</div>
@@ -72,7 +73,6 @@
               <div id="reward-card" class="reward-card" hidden>
                 <div class="reward-heading">🎁 配信特典</div><p id="reward-name"></p>
               </div>
-            </div>
           </div>
         </div>
         <div class="result-actions">
@@ -81,7 +81,7 @@
           <button id="mirror-button" type="button" class="sub-button" aria-pressed="false" aria-controls="result-display">左右反転</button>
         </div>
       </section>
-      <footer><span>カシオレ · Ver.1.9</span><a href="admin.html">管理画面</a></footer>
+      <footer><span>カシオレ · Ver.2.0</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>

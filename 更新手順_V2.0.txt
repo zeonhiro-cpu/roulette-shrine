@@ -1,0 +1,20 @@
+カシオレ ルーレット Ver.2.0（縦長イラスト完全再制作）
+---------------------------------------------------
+Ver.1.8/1.9から更新する場合
+1. ZIPを解凍。
+2. GitHubの roulette-shrine リポジトリの index.html と同じ階層に、
+   index.html、roulette-app-v20.js、roulette-art-v20.js、roulette-v20.css、
+   roulette-o01-portrait-01.webp ～ roulette-o10-portrait-03.webp
+   の合計34ファイルをアップロードしてください。
+   この説明書はアップロード不要です。
+3. Commit changes を押し、GitHub Pages の更新が完了するまで待機。
+4. ページ下部に Ver.2.0 が出ることを確認。
+
+既存の config.js、admin.html、style-v6.css、roulette-core-v14.js、
+roulette-sound-v17.js、roulette-stage-cassis-orange-v18.webp、
+roulette-hub-cassis-orange-v15.webp、roulette-watch-01〜10-v15.webp は残してください。
+Supabase、管理画面、確率、特典、効果音、左右反転機能は変更不要です。
+
+結果イラストは全30枚（10衣装×3ポーズ）を縦長構図で新規作成し、
+すべて1080×1350のWebPに揃えました。前景の人物と猫を大きく描き、
+ルーレットを背景へ配置しています。結果と特典はイラストの下に表示します。
