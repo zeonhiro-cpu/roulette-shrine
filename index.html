@@ -7,6 +7,10 @@
   <title>カシスオレンジのルーレット</title>
   <link rel="stylesheet" href="style-v6.css">
   <link rel="stylesheet" href="roulette-v21.css">
+  <style>
+    /* Hidden screens must never override hidden with their layout display. */
+    #wheel-screen[hidden], #roulette-result[hidden], #reward-card[hidden] { display: none !important; }
+  </style>
   <link rel="preload" as="image" href="roulette-o01-portrait-01.webp">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -14,7 +18,7 @@
   <script defer src="roulette-core-v14.js"></script>
   <script defer src="audio-recovery-v1.js"></script>
   <script defer src="roulette-sound-v22.js"></script>
-  <script defer src="roulette-app-v22.js"></script>
+  <script defer src="roulette-app-v23.js"></script>
 </head>
 <body class="roulette-body">
   <main class="roulette-shell">
@@ -42,7 +46,6 @@
               <span class="doki-heart h5">♥</span><span class="doki-heart h6">♥</span>
             </div>
             <p id="spin-message" class="sr-only" aria-live="polite">ルーレットを回そう！</p>
-            <p id="landed-name" class="landed-name" aria-hidden="true" hidden></p>
           </div>
           <div class="portrait-actions">
             <button class="primary-button spin-button portrait-spin" id="spin-button" disabled>ルーレットを回す</button>
@@ -82,7 +85,7 @@
           <button id="mirror-button" type="button" class="sub-button" aria-pressed="false" aria-controls="result-display">左右反転</button>
         </div>
       </section>
-      <footer><span>カシオレ · Ver.2.2</span><a href="admin.html">管理画面</a></footer>
+      <footer><span>カシオレ · Ver.2.3</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>
