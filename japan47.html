@@ -16,7 +16,7 @@ main>header button{flex-shrink:0;background:#fff9ed;border:1px solid #ebc381;pad
 #caption{font-size:13px;letter-spacing:.12em;color:#8b5328}.big{font-size:17px;color:#a6511b;white-space:nowrap}.big strong{font:900 clamp(35px,10vw,52px)/1 Arial,sans-serif;color:#ea7417;margin:0 5px;text-shadow:0 2px 0 #fff9ef}
 progress{height:8px;width:100%;border:0;border-radius:9px;overflow:hidden;background:#efcf99;display:block;margin:9px 0;accent-color:#ec7e22}progress::-webkit-progress-bar{background:#f0d7b2}progress::-webkit-progress-value{background:linear-gradient(90deg,#ffb235,#ed6b12);border-radius:9px}.stats{font-size:12px;white-space:nowrap;gap:2px;color:#8e4b22}.stats span{display:inline}.stats>span{padding:0 2px}.stats>span>span{font-weight:850;color:#d46a1c}
 #atlas{position:relative;display:flex;flex-direction:column;flex:1;min-height:360px;border:1px solid #d9daba;border-radius:19px;overflow:hidden;background:#f6fcf2;box-shadow:0 3px 9px #9d81431a}
-.mapbar{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #d4e1cd;background:#fff8e9;gap:5px;flex:none}.mapbar b{font-size:13px;color:#715338}.mapbar select{padding:7px 8px;font-size:12px;background:white;border:1px solid #ebc98b;border-radius:11px}
+.mapbar{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #d4e1cd;background:#fff8e9;gap:5px;flex:none}.mapbar b{font-size:13px;color:#715338}.map-tools{display:flex;align-items:center;gap:5px;flex-shrink:0}.map-tools button{font-size:12px;background:#fff7e6;border:1px solid #ebc98b;padding:7px 9px;border-radius:11px;white-space:nowrap}.map-tools button[hidden]{display:none!important}.locked .map-tools{display:none}.mapbar select{padding:7px 8px;font-size:12px;background:white;border:1px solid #ebc98b;border-radius:11px}
 .mapwrap{position:relative;flex:1;min-height:0;aspect-ratio:1.04;background:linear-gradient(150deg,#e9f8f2,#c8ebef);isolation:isolate;overflow:hidden}
 .mapwrap:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 50px,#69b8ba20 51px 52px),repeating-linear-gradient(90deg,transparent 0 50px,#69b8ba20 51px 52px);pointer-events:none;z-index:-1}
 #geo47{width:100%;height:100%;position:absolute;inset:0;z-index:1;--labelsize:31px}
@@ -55,7 +55,7 @@ dialog{border:1px solid #ecc88d;border-radius:23px;width:min(420px,95vw);padding
 <main><header><h1 id=challengeTitle>47都道府県チャレンジ</h1><button id=all onclick="list()">一覧</button><button id=lock onclick="toggle()">表示専用</button></header>
 <div id=map>
 <div id=hero><div class=art><div id=portrait47 class=portrait role=img></div><button id=costume onclick="choose47()">衣装</button></div><div class=score><div id=caption>全国制覇まで</div><div class=big>あと<strong id=left>47</strong>県</div><progress id=bar max=47 value=0></progress><div class=stats><span>達成 <span id=n>0</span> / 47</span><span>参加 <span id=num>0</span>人</span></div></div></div>
-<div id=atlas><div class=mapbar><b>🗾 日本地図</b><select id=regionpick aria-label="地方を拡大"><option value="-1">全国</option><option value="0">北海道</option><option value="1">東北</option><option value="2">関東</option><option value="3">中部</option><option value="4">近畿</option><option value="5">中国</option><option value="6">四国</option><option value="7">九州</option><option value="8">沖縄</option></select></div><div class=mapwrap>
+<div id=atlas><div class=mapbar><b>🗾 日本地図</b><div class="map-tools"><button id="mapHome" type="button" hidden>全国に戻る</button><select id=regionpick aria-label="地方を拡大"><option value="-1">全国</option><option value="0">北海道</option><option value="1">東北</option><option value="2">関東</option><option value="3">中部</option><option value="4">近畿</option><option value="5">中国</option><option value="6">四国</option><option value="7">九州</option><option value="8">沖縄</option></select></div></div><div class=mapwrap>
 <div class=cat></div><div class=compass>N</div>
 <svg id=geo47 viewBox="25 -25 1540 1470" xmlns="http://www.w3.org/2000/svg" aria-label="日本の都道府県地図">
 <g id=overview-deco>
@@ -111,7 +111,7 @@ dialog{border:1px solid #ecc88d;border-radius:23px;width:min(420px,95vw);padding
 <g id="geo45" class="prefshape region7" role="button" tabindex="0" aria-label="鹿児島"><title>鹿児島</title><g transform=" translate(-542.3661 -311.44048)"><path d="m 740.12103,1559.1456 5.8692,4.4804 7.1027,-4.4163 3.18621,-1.5942 4.7344,3.2118 3.39738,3.8264 0.53925,1.2435 0.10246,2.7556 3.31537,2.6585 2.25694,6.1831 4.32206,1.8949 3.03848,3.8882 -0.85726,5.2498 3.54825,3.1152 7.66237,4.4762 -1.07974,4.9339 4.02176,3.5429 h 6.53449 l 2.71007,1.3438 -1.5373,6.9805 -1.81801,3.8998 -0.004,2.7735 -0.13759,0.2905 h -0.64941 l -1.63459,0.7717 -0.98636,0.879 -1.20513,0.1991 -3.07637,3.0256 -2.10111,0.5193 0.0642,0.8777 1.17337,0.895 1.07547,0.078 2.01719,2 -0.18985,0.8104 1.64116,0.225 0.47747,3.1459 -1.90015,1.851 -0.0388,3.1979 -1.25231,0.6726 -2.54853,0.064 -1.86347,1.7621 -0.24883,1.4225 -1.00612,1.022 -1.18381,1.4545 -0.24025,2.0406 -1.62405,1.7791 -3.54391,0.1338 -1.65607,1.3892 -3.28476,0.012 -0.69451,1.295 -2.74427,0.1578 -1.76364,2.536 -3.01594,2.6065 -2.04887,-0.132 0.0391,-2.187 1.69149,-1.0747 0.20887,-1.2016 -0.61909,-0.8109 0.36635,-2.5784 1.31357,0.1601 1.64485,-3.953 0.87832,-2.3443 1.57214,-0.3935 -0.20311,-1.286 v -1.0932 l 0.95181,-0.5346 0.71899,-3.2738 0.18628,-3.0949 -0.44586,-2.8377 -0.34134,-1.7153 0.24811,-0.8005 -0.49068,-0.6418 -0.42499,-1.2029 -0.86184,-2.0087 -2.14264,-2.9225 -1.48557,-3.8668 -1.6474,-1.7933 -1.91639,-1.0907 -0.72811,-1.2936 -0.99636,-0.7186 -1.40765,-2.1736 -1.19182,-0.3843 -0.75668,-1.5664 1.39072,-0.7893 0.66419,-1.3188 1.22221,1.7605 2.00199,0.2197 0.88224,0.7125 5.98959,0.5776 1.74159,-3.744 0.31657,-2.5052 0.251,-2.7072 -4.17608,-0.3056 -6.62293,-0.089 h -2.15664 l -0.61314,2.025 -1.44945,4.1108 -1.68685,3.1916 -2.0037,3.0129 -1.94899,4.1271 0.85315,3.904 0.45545,3.1219 1.94683,4.313 1.79354,3.2908 2.02795,2.4809 1.97679,-0.097 -0.0577,1.9328 1.87704,2.363 -1.71198,1.6872 -0.69329,4.4502 -8.77393,-0.4411 -2.91331,-4.9023 -1.05297,-0.6166 -4.86038,-0.2395 -1.32762,-0.9128 -5.01673,-0.4819 -1.72454,1.6081 -3.45627,-0.1853 -1.43795,-2.8636 -0.56256,-0.529 -0.0145,-0.989 -1.13636,-0.9341 0.13543,-2.6892 -1.91803,-1.9919 0.081,-1.5405 -2.07041,-2.4962 0.42071,-2.0219 1.84559,-0.1209 1.74192,0.5718 1.99253,0.044 0.59038,0.9208 2.17206,0.3756 0.16081,-1.0642 2.52021,-0.2358 0.78069,-1.8233 1.26677,-3.9113 1.16427,-2.8786 -0.45998,-2.3052 -0.0931,-5.203 -0.62405,-1.5748 -0.92226,-2.7864 -3.78392,-3.4378 -2.21371,-1.6027 -2.67116,-1.8275 0.24155,-4.4893 4.30594,0.1016 0.5744,-1.2745 -3.23047,-3.752 -1.20309,-8.5484 -1.4182,-5.909 0.57833,-2.1419 -0.27081,-1.6388 2.33263,-2.0581 1.54518,-2.1845 1.68267,2.2655 2.47079,-0.4457 4.13413,-3.4712 1.0174,-1.7741 z"/><path d="m 725.43876,1565.9602 -0.70616,-4.0087 0.68914,-1.6517 1.70461,-0.5964 0.0454,-3.5985 -1.61082,-1.6713 -2.16828,0.4525 -1.48059,1.6468 -0.61818,2.0405 0.58695,1.4936 -0.21912,2.4422 3.18153,3.9027 z"/><path d="m 700.51576,1589.1462 -3.13971,2.5081 1.61026,3.0641 2.17475,-2.6355 h 2.29205 l 0.26715,2.5963 4.91301,-1.2831 -4.99525,-4.4648 z"/><path d="m 692.85626,1596.9518 -1.49532,2.9291 -0.54862,5.6022 2.66991,-1.474 0.40903,-3.0115 1.80059,-0.7365 -1.09192,-3.1994 z"/><path d="m 789.19463,1673.8885 2.97711,1.2286 0.0161,6.1855 -2.18038,1.954 0.44511,7.5211 -1.26605,1.7825 -0.12407,1.4417 -2.88362,3.2665 -0.0486,3.9514 -2.17823,2.498 0.71639,5.8492 -2.39565,2.9261 -6.69812,-0.5219 0.0982,-7.4916 2.29853,-4.4603 4.14509,-2.8769 1.00261,-10.8652 2.7459,-7.2006 3.02779,-2.2726 0.0524,-1.4566 z"/><path d="m 749.32678,1704.5409 8.58595,3.7293 4.19457,3.4561 -0.0482,3.5623 -1.97399,1.3847 0.13983,2.6153 -3.45949,4.0789 -8.66646,0.8703 -1.6,-1.2519 -2.28357,-3.7664 -1.16658,-4.5816 -1.29402,-2.8288 5.63252,-6.365 z"/><path d="m 709.97059,1745.8172 -1.2884,3.0756 2.0084,1.8195 1.25203,-3.0541 -1.61286,-2.8338 z"/></g><text class="pref-label" x="207.8" y="1272.0">鹿児島</text></g>
 <g id="geo46" class="prefshape region8" role="button" tabindex="0" aria-label="沖縄"><title>沖縄</title><g transform="translate(1138 1178) scale(2.25) translate(-0.7544800000000578 -1686.9975200000001) translate(-542.3661 -311.44048)"><path d="m 586.18237,1998.438 1.77316,0.7073 0.77767,1.938 2.04546,0.02 1.6219,5.2644 -0.57069,1.3637 -0.10807,1.1 -1.65301,1.5417 -0.45416,2.3248 -0.805,0.3309 -0.16215,1.849 -1.74736,1.0254 0.10414,2.4398 -1.02524,0.5875 -6.22976,0.039 -0.89564,1.0721 0.1721,6.4123 -1.14598,0.5456 -2.54092,-0.1292 -1.34296,0.9114 -1.70115,0.526 -4.98429,4.7265 -1.96614,1.9581 -2.16253,-0.7128 h -3.08527 l -0.18288,5.5007 0.38134,0.9112 1.58952,0.8006 -1.15243,0.7419 -1.44907,0.7362 -2.51138,2.0339 -0.6802,1.0337 -0.88219,3.376 -0.22684,3.3399 0.0344,1.0029 -1.24668,1.081 0.58837,2.2662 -1.02823,2.1415 -2.10431,2.1271 -3.22398,-1.0358 -3.31455,-1.0763 -0.15156,-2.3532 -1.41523,-1.4827 1.73609,-1.2749 1.21585,-3.346 0.60076,-2.464 1.83044,-1.4916 1.42431,-0.9705 0.44352,-3.5294 -0.093,-3.8041 2.11013,-3.6902 1.87463,-0.7103 3.76427,-5.2977 2.39289,-0.3801 3.94976,-3.8569 1.57361,-1.3746 -2.35402,-1.005 -1.67934,-1.4813 -0.0617,-4.1431 -1.28166,-1.9555 2.53932,-0.7626 3.45001,0.7757 2.40736,-0.2546 1.96888,1.618 1.02647,0.8859 2.44177,-0.235 0.90718,-1.8723 1.79607,-2.0517 1.3414,-0.5259 2.79824,-3.0804 3.49135,-4.2646 1.10481,-2.015 0.14198,-3.3616 z"/></g><text class="pref-label" x="1200.7" y="1233.4">沖縄</text></g>
 </svg></div>
-<div id=legend><span><i class=hot></i>登録済み</span><span><i></i>未登録</span><span>地方を選ぶと拡大</span></div></div><div id=grid></div></div>
+<div id=legend><span><i class=hot></i>登録済み</span><span><i></i>未登録</span><span>県をタップで地方拡大</span></div></div><div id=grid></div></div>
 <div id=console><div class=line><a href="#shared" id=mode>共同入力へ</a><a hidden id=login href="./admin.html">ログイン</a><button id=manage disabled onclick="manage()">登録名を確認</button></div>
 <select id=pref aria-label="都道府県を選択"><option value="">地図をタップ または ここから選択</option></select>
 <form id=entry><input id=nick aria-label="リスナー名" required maxlength=48 placeholder="リスナー名" autocomplete=off enterkeyhint=done><button class=primary>登録</button></form>
@@ -137,6 +137,7 @@ const geom=[{"name":"北海道","region":0,"bbox":[850.7,0.5,1535.7,413.3]},{"na
 const nationalBox='25 -25 1540 1470';
 function mapZoom(){
  let r=Number($('regionpick').value); if(!geom.some(g=>g.region===r))r=-1;
+ $('mapHome').hidden=r<0||locked;
  $('geo47').classList.toggle('zoomed',r>=0);$('atlas').classList.toggle('zoomed',r>=0);
  geom.forEach((g,i)=>{$('geo'+i).classList.toggle('outregion',r>=0&&g.region!==r);$('geo'+i).setAttribute('tabindex',locked||r>=0&&g.region!==r?'-1':'0')});
  if(r<0){$('geo47').setAttribute('viewBox',nationalBox);$('geo47').style.setProperty('--labelsize','39px');return}
@@ -146,8 +147,20 @@ function mapZoom(){
  $('geo47').setAttribute('viewBox',[x-pad,y-pad,w+pad*2,h+pad*2].join(' '));
  $('geo47').style.setProperty('--labelsize',Math.max(5,Math.max(w,h)*.035)+'px');
 }
-geom.forEach((g,i)=>{let el=$('geo'+i);el.onclick=()=>pick(g.name,true);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.name,true)}}});
-$('regionpick').onchange=mapZoom;
+function selectMapPref(g){
+ if(locked)return;
+ $('regionpick').value=String(g.region);
+ mapZoom();
+ // Keep the enlarged map visible; on iPhone, focusing the input would open the keyboard.
+ pick(g.name,false);
+}
+function returnToNational(){
+ $('regionpick').value='-1';
+ mapZoom();
+}
+geom.forEach((g,i)=>{let el=$('geo'+i);el.onclick=()=>selectMapPref(g);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectMapPref(g)}}});
+$('regionpick').onchange=()=>{const p=geom.find(g=>g.name===pref.value);if(p&&Number($('regionpick').value)>=0&&p.region!==Number($('regionpick').value))pick('',false);mapZoom()};
+$('mapHome').onclick=()=>{pick('',false);returnToNational()};
 function draw(){
 let count=0,total=0;
 areas.forEach(([p],i)=>{let n=data[p]?.length||0,b=$('grid').children[i];b.classList.toggle('done',!!n);b.dataset.count=n;b.setAttribute('aria-label',p+' '+n+'人');const g=$('geo'+i);g.classList.toggle('done',!!n);g.setAttribute('aria-label',p+' '+n+'人');if(n)count++;total+=n})
@@ -260,12 +273,12 @@ $('manage').textContent=p?p+'の登録名（'+(data[p]?.length||0)+'人）':'登
 $('note').textContent=p?p+'を選択中':'地図から都道府県を選択してください';
 if(p&&focus)nick.focus()
 }
-pref.onchange=()=>pick(pref.value,true)
+pref.onchange=()=>{const g=geom.find(g=>g.name===pref.value);if(g)selectMapPref(g);else{pick('',false);returnToNational()}}
 $('entry').onsubmit=async e=>{
 e.preventDefault();let p=pref.value,v=nick.value.trim();
 if(!p){$('note').textContent='先に都道府県を選んでください';pref.focus();return}
 if(!v||data[p]?.includes(v)){$('note').textContent=v?'この県に同じ名前が登録されています':'名前を入力してください';nick.focus();return}
-if(!await commit({...data,[p]:[...(data[p]||[]),v]}))return;nick.value='';nick.blur();pick('',false);$('note').textContent='✓ '+p+' に '+v+' さんを登録しました';window.scrollTo(0,0)
+if(!await commit({...data,[p]:[...(data[p]||[]),v]}))return;nick.value='';nick.blur();pick('',false);returnToNational();$('note').textContent='✓ '+p+' に '+v+' さんを登録しました';window.scrollTo(0,0)
 }
 function manage(){
 let p=pref.value,a=data[p]||[];head(p+'　'+a.length+'人');
