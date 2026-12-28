@@ -30,6 +30,8 @@ progress{height:8px;width:100%;border:0;border-radius:9px;overflow:hidden;backgr
 #geo47.zoomed .outregion{display:none}
 #overview-deco{pointer-events:none}#geo47.zoomed #overview-deco{display:none}.ocean-label{fill:#598e94;font:600 45px "Hiragino Sans",sans-serif;letter-spacing:7px}.region-name{fill:#8b6745;font:800 39px "Hiragino Sans",sans-serif;paint-order:stroke;stroke:#fdf8e2;stroke-width:4;pointer-events:none}
 .cat{position:absolute;top:5%;left:5%;width:18%;aspect-ratio:1;border-radius:50%;border:2px solid #fff7e3;background:url("cassore47.webp") 95% 67%/370% auto;box-shadow:0 0 0 1px #e2b875,0 3px 7px #608b8e33;z-index:2;pointer-events:none}
+.map-comment{position:absolute;z-index:3;top:6%;left:24%;width:29%;max-width:144px;box-sizing:border-box;padding:8px 7px;background:#fff8eaf5;border:1.5px solid #e9af60;border-radius:14px;color:#964912;text-align:center;font-size:var(--comment-size,clamp(12px,3.6vw,16px));font-weight:850;line-height:1.35;overflow-wrap:anywhere;box-shadow:0 3px 7px #95601f24;pointer-events:none}.map-comment:before{content:'';position:absolute;width:9px;height:9px;left:-6px;top:17px;background:#fff8ea;border-left:1.5px solid #e9af60;border-bottom:1.5px solid #e9af60;transform:rotate(45deg)}.map-comment[hidden],#atlas.zoomed .map-comment{display:none!important}
+#box .comment-presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}#box .comment-presets button{font-size:12px;border:1px solid #edca99;padding:8px 10px;background:#fff1dd}
 .compass{position:absolute;bottom:6%;left:34%;color:#51858d;z-index:0;display:flex;flex-direction:column;align-items:center;line-height:1;gap:2px;font-size:10px;letter-spacing:.13em;pointer-events:none}.compass:after{content:'✧';font-size:32px}
 #atlas.zoomed .cat,#atlas.zoomed .compass{display:none}
 #legend{background:#fdfcf1;padding:6px 10px;display:flex;gap:14px;justify-content:center;color:#8a633d;border-top:1px solid #d6e1c9;font-size:11px;flex:none}
@@ -56,7 +58,7 @@ dialog{border:1px solid #ecc88d;border-radius:23px;width:min(420px,95vw);padding
 <div id=map>
 <div id=hero><div class=art><div id=portrait47 class=portrait role=img></div><button id=costume onclick="choose47()">衣装</button></div><div class=score><div id=caption>全国制覇まで</div><div class=big>あと<strong id=left>–</strong>県</div><progress id=bar max=47 value=0></progress><div class=stats><span>達成 <span id=n>–</span> / 47</span><span>参加 <span id=num>–</span>人</span></div></div></div>
 <div id=atlas><div class=mapbar><b>🗾 日本地図</b><div class="map-tools"><button id="mapHome" type="button" hidden>全国に戻る</button><select id=regionpick aria-label="地方を拡大"><option value="-1">全国</option><option value="0">北海道</option><option value="1">東北</option><option value="2">関東</option><option value="3">中部</option><option value="4">近畿</option><option value="5">中国</option><option value="6">四国</option><option value="7">九州</option><option value="8">沖縄</option></select></div></div><div class=mapwrap>
-<div class=cat></div><div class=compass>N</div>
+<div class=cat></div><div class="map-comment" id="mapComment">出身県を教えて！</div><div class=compass>N</div>
 <svg id=geo47 viewBox="25 -25 1540 1470" xmlns="http://www.w3.org/2000/svg" aria-label="日本の都道府県地図">
 <g id=overview-deco>
 <text class=ocean-label x="355" y="463">日本海</text><text class=ocean-label x="898" y="1110">太平洋</text>
@@ -112,7 +114,7 @@ dialog{border:1px solid #ecc88d;border-radius:23px;width:min(420px,95vw);padding
 <g id="geo46" class="prefshape region8" role="button" tabindex="0" aria-label="沖縄"><title>沖縄</title><g transform="translate(1138 1178) scale(2.25) translate(-0.7544800000000578 -1686.9975200000001) translate(-542.3661 -311.44048)"><path d="m 586.18237,1998.438 1.77316,0.7073 0.77767,1.938 2.04546,0.02 1.6219,5.2644 -0.57069,1.3637 -0.10807,1.1 -1.65301,1.5417 -0.45416,2.3248 -0.805,0.3309 -0.16215,1.849 -1.74736,1.0254 0.10414,2.4398 -1.02524,0.5875 -6.22976,0.039 -0.89564,1.0721 0.1721,6.4123 -1.14598,0.5456 -2.54092,-0.1292 -1.34296,0.9114 -1.70115,0.526 -4.98429,4.7265 -1.96614,1.9581 -2.16253,-0.7128 h -3.08527 l -0.18288,5.5007 0.38134,0.9112 1.58952,0.8006 -1.15243,0.7419 -1.44907,0.7362 -2.51138,2.0339 -0.6802,1.0337 -0.88219,3.376 -0.22684,3.3399 0.0344,1.0029 -1.24668,1.081 0.58837,2.2662 -1.02823,2.1415 -2.10431,2.1271 -3.22398,-1.0358 -3.31455,-1.0763 -0.15156,-2.3532 -1.41523,-1.4827 1.73609,-1.2749 1.21585,-3.346 0.60076,-2.464 1.83044,-1.4916 1.42431,-0.9705 0.44352,-3.5294 -0.093,-3.8041 2.11013,-3.6902 1.87463,-0.7103 3.76427,-5.2977 2.39289,-0.3801 3.94976,-3.8569 1.57361,-1.3746 -2.35402,-1.005 -1.67934,-1.4813 -0.0617,-4.1431 -1.28166,-1.9555 2.53932,-0.7626 3.45001,0.7757 2.40736,-0.2546 1.96888,1.618 1.02647,0.8859 2.44177,-0.235 0.90718,-1.8723 1.79607,-2.0517 1.3414,-0.5259 2.79824,-3.0804 3.49135,-4.2646 1.10481,-2.015 0.14198,-3.3616 z"/></g><text class="pref-label" x="1200.7" y="1233.4">沖縄</text></g>
 </svg></div>
 <div id=legend><span><i class=hot></i>登録済み</span><span><i></i>未登録</span><span>県をタップで地方拡大</span></div></div><div id=grid></div></div>
-<div id=console><div class=line><a id=login href="./admin.html">管理者ログイン</a><button id=reconnect type=button>再接続</button><button id=manage disabled onclick="manage()">登録名を確認</button></div>
+<div id=console><div class=line><a id=login href="./admin.html">管理者ログイン</a><button id=reconnect type=button>再接続</button><button id=manage disabled onclick="manage()">登録名を確認</button><button id=editComment disabled onclick="editComment47()">地図コメント</button></div>
 <select id=pref disabled aria-label="都道府県を選択"><option value="">地図をタップ または ここから選択</option></select>
 <form id=entry><input id=nick disabled aria-label="リスナー名" required maxlength=48 placeholder="リスナー名" autocomplete=off enterkeyhint=done><button id=registerName class=primary disabled>登録</button></form>
 <div id=note role=status>コメントで教えてもらった県と名前を入力</div>
@@ -171,7 +173,7 @@ function notice(t){$('note').textContent=t}
 function setStatus(t){statusLine.textContent=t}
 function setReady(value){
  ready=value;
- for(const id of ['pref','nick','registerName','editTitle','resetAllBtn','all'])$(id).disabled=!value;
+ for(const id of ['pref','nick','registerName','editTitle','resetAllBtn','all','editComment'])$(id).disabled=!value;
  $('lock').disabled=!value&&!locked;
  $('manage').disabled=!value||!pref.value;
  $('login').hidden=value;
@@ -184,12 +186,12 @@ function clearServer(){
  if(locked){locked=false;document.body.classList.toggle('locked',false);$('grid').inert=false;$('lock').textContent='表示専用'}
  box.close();nick.value='';pick('',false);returnToNational();draw();
  $('n').textContent='–';$('left').textContent='–';$('num').textContent='–';
- showTitle47(defaultTitle47);setReady(false);
+ showTitle47(defaultTitle47);showMapComment47(defaultMapComment47);setReady(false);
 }
 function accept(row){
- if(!row||!Number.isInteger(row.rev)||!row.entries||Array.isArray(row.entries)||typeof row.entries!=='object'||typeof row.title!=='string')throw Error('invalid row');
+ if(!row||!Number.isInteger(row.rev)||!row.entries||Array.isArray(row.entries)||typeof row.entries!=='object'||typeof row.title!=='string'||typeof row.map_comment!=='string')throw Error('invalid row');
  for(const [p,names] of Object.entries(row.entries))if(!areas.some(([x])=>x===p)||!Array.isArray(names)||names.some(n=>typeof n!=='string'))throw Error('invalid data');
- rev=row.rev;data=row.entries;showTitle47(row.title);draw();setReady(true);
+ rev=row.rev;data=row.entries;showTitle47(row.title);showMapComment47(row.map_comment);draw();setReady(true);
  $('manage').textContent=pref.value?pref.value+'の登録名（'+(data[pref.value]?.length||0)+'人）':'登録名を確認';
  setStatus('サーバー保存・同期済み');
 }
@@ -208,7 +210,7 @@ async function refresh(force=false){
  if(activeUser&&activeUser!==user)clearServer();
  activeUser=user;
  const before=rev;
- const {data:row,error}=await db.from(table).select('rev,entries,title').eq('id',1).single();
+ const {data:row,error}=await db.from(table).select('rev,entries,title,map_comment').eq('id',1).single();
  if(attempt!==epoch||busy||box.open||rev!==before)return;
  if(error||!row)throw error||Error();
  if(row.rev!==rev||!ready){const wasReady=ready;accept(row);if(!wasReady)notice('コメントで教えてもらった県と名前を入力')}
@@ -218,13 +220,13 @@ async function refresh(force=false){
  setReady(false);setStatus('サーバー接続を確認');notice('管理者権限・SQL設定・通信を確認し、再接続してください。');
  }finally{fetching=false}
 }
-async function commit(next,nextTitle=title47){
+async function commit(next,nextTitle=title47,nextComment=mapComment47){
  if(busy)return false;
  if(!ready){alert('サーバーに未接続です。ログインとSQL設定を確認してください。');return false}
  busy=true;const attempt=epoch;
  document.querySelector('main').inert=true;box.inert=true;setStatus('サーバー保存中…');
  try{
- let {data:row,error}=await db.from(table).update({entries:next,title:nextTitle,rev:rev+1}).eq('id',1).eq('rev',rev).select('rev,entries,title').maybeSingle();
+ let {data:row,error}=await db.from(table).update({entries:next,title:nextTitle,map_comment:nextComment,rev:rev+1}).eq('id',1).eq('rev',rev).select('rev,entries,title,map_comment').maybeSingle();
  if(attempt!==epoch)return false;
  if(error)throw error;
  if(!row){setReady(false);box.close();setStatus('再取得中');alert('別の端末で更新されました。同期後にもう一度操作してください。');return false}
@@ -352,6 +354,36 @@ function editTitle47(){
  f.onsubmit=async e=>{e.preventDefault();if(!await saveTitle47(inp.value)){help.textContent='題名を保存できません。サーバーへの接続を確認してください。';return}box.close();notice('✓ 題名を変更しました')};
  inp.focus();inp.select()
 }
+const defaultMapComment47='出身県を教えて！';
+let mapComment47=defaultMapComment47;
+function cleanMapComment47(value){return Array.from(String(value??'').trim()).slice(0,40).join('')}
+function showMapComment47(value){
+ mapComment47=cleanMapComment47(value);
+ const el=$('mapComment');
+ el.textContent=mapComment47;
+ el.hidden=!mapComment47;
+ const len=Array.from(mapComment47).length;
+ el.style.setProperty('--comment-size',len>23?'12px':len>15?'13px':'clamp(12px,3.6vw,16px)');
+}
+showMapComment47(defaultMapComment47);
+async function saveMapComment47(value){return commit(data,title47,cleanMapComment47(value))}
+function editComment47(){
+ if(locked||busy||!ready)return;
+ head('地図のコメント');
+ const f=make('form','',box);f.className='title-editor';
+ const label=make('label','地図に表示するメッセージ',f);label.htmlFor='mapCommentInput';
+ const inp=make('input','',f);inp.id='mapCommentInput';inp.type='text';inp.value=mapComment47;inp.maxLength=40;inp.placeholder='出身県を教えて！';inp.autocomplete='off';inp.enterKeyHint='done';
+ const presets=make('div','',f);presets.className='comment-presets';
+ for(const text of ['出身県を教えて！','今住んでるところを教えて！','みんなで全国制覇しよう！']){
+  const b=make('button',text,presets,()=>{inp.value=text});b.type='button';
+ }
+ const help=make('div','40文字まで。空欄で保存すると非表示になります。',f);help.className='title-help';
+ const actions=make('div','',f);actions.className='dialog-actions';
+ const cancel=make('button','キャンセル',actions,()=>box.close());cancel.type='button';
+ make('button','コメントを保存',actions).className='primary';
+ f.onsubmit=async e=>{e.preventDefault();if(!await saveMapComment47(inp.value)){help.textContent='保存できません。サーバー接続を確認してください。';return}box.close();notice('✓ 地図のコメントを変更しました')};
+ inp.focus();inp.select();
+}
 function resetAll(){
  if(locked||busy||!ready)return;
  head('サーバー登録データの一括初期化');
@@ -362,10 +394,13 @@ function resetAll(){
  const label=make('label','',box);label.className='reset-option';
  const check=make('input','',label);check.type='checkbox';
  make('span','題名も初期状態に戻す',label);
+ const labelComment=make('label','',box);labelComment.className='reset-option';
+ const checkComment=make('input','',labelComment);checkComment.type='checkbox';
+ make('span','地図コメントも初期状態に戻す',labelComment);
  const actions=make('div','',box);actions.className='dialog-actions';
  make('button','キャンセル',actions,()=>box.close());
  const yes=make('button','一括初期化する',actions,async()=>{
- if(!await commit({},check.checked?defaultTitle47:title47))return;
+ if(!await commit({},check.checked?defaultTitle47:title47,checkComment.checked?defaultMapComment47:mapComment47))return;
  nick.value='';pick('',false);$('regionpick').value='-1';mapZoom();box.close();
  notice('✓ サーバー上の登録をすべて初期化しました');
  });
