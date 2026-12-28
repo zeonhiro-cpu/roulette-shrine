@@ -20,7 +20,7 @@ progress{height:8px;width:100%;border:0;border-radius:9px;overflow:hidden;backgr
 .mapwrap{position:relative;flex:1;min-height:0;aspect-ratio:1.04;background:linear-gradient(150deg,#e9f8f2,#c8ebef);isolation:isolate;overflow:hidden}
 .mapwrap:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 50px,#69b8ba20 51px 52px),repeating-linear-gradient(90deg,transparent 0 50px,#69b8ba20 51px 52px);pointer-events:none;z-index:-1}
 #geo47{width:100%;height:100%;position:absolute;inset:0;z-index:1;--labelsize:31px}
-.prefshape{cursor:pointer;outline:none}.prefshape path{stroke:#cb9c65;stroke-width:1.1px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;fill:#fff5dc;transition:fill .12s}
+.server-offline .prefshape{pointer-events:none;cursor:default}#console [hidden]{display:none!important}.prefshape{cursor:pointer;outline:none}.prefshape path{stroke:#cb9c65;stroke-width:1.1px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;fill:#fff5dc;transition:fill .12s}
 .prefshape.region1 path,.prefshape.region3 path,.prefshape.region5 path,.prefshape.region7 path{fill:#fff0d2}
 .prefshape.done path{fill:#ff9c33;stroke:#d56d1d}
 .prefshape.chosen path,.prefshape:focus-visible path{fill:#ffd16c;stroke:#9a4820;stroke-width:2.5px}
@@ -52,9 +52,9 @@ dialog{border:1px solid #ecc88d;border-radius:23px;width:min(420px,95vw);padding
 .cassore-menu-return a,#console .cassore-menu-return a{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:44px;max-width:100%;padding:8px 22px;border:1px solid #e2ac70;border-radius:14px;background:#fff5e6;color:#7d4224;font:700 14px/1.3 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;text-decoration:none;touch-action:manipulation}
 .cassore-menu-return a:focus-visible{outline:2px solid #db6e19;outline-offset:2px}
 </style>
-<main><header><h1 id=challengeTitle>47都道府県チャレンジ</h1><button id=all onclick="list()">一覧</button><button id=lock onclick="toggle()">表示専用</button></header>
+<main><header><h1 id=challengeTitle>47都道府県チャレンジ</h1><button id=all disabled onclick="list()">一覧</button><button id=lock disabled onclick="toggle()">表示専用</button></header>
 <div id=map>
-<div id=hero><div class=art><div id=portrait47 class=portrait role=img></div><button id=costume onclick="choose47()">衣装</button></div><div class=score><div id=caption>全国制覇まで</div><div class=big>あと<strong id=left>47</strong>県</div><progress id=bar max=47 value=0></progress><div class=stats><span>達成 <span id=n>0</span> / 47</span><span>参加 <span id=num>0</span>人</span></div></div></div>
+<div id=hero><div class=art><div id=portrait47 class=portrait role=img></div><button id=costume onclick="choose47()">衣装</button></div><div class=score><div id=caption>全国制覇まで</div><div class=big>あと<strong id=left>–</strong>県</div><progress id=bar max=47 value=0></progress><div class=stats><span>達成 <span id=n>–</span> / 47</span><span>参加 <span id=num>–</span>人</span></div></div></div>
 <div id=atlas><div class=mapbar><b>🗾 日本地図</b><div class="map-tools"><button id="mapHome" type="button" hidden>全国に戻る</button><select id=regionpick aria-label="地方を拡大"><option value="-1">全国</option><option value="0">北海道</option><option value="1">東北</option><option value="2">関東</option><option value="3">中部</option><option value="4">近畿</option><option value="5">中国</option><option value="6">四国</option><option value="7">九州</option><option value="8">沖縄</option></select></div></div><div class=mapwrap>
 <div class=cat></div><div class=compass>N</div>
 <svg id=geo47 viewBox="25 -25 1540 1470" xmlns="http://www.w3.org/2000/svg" aria-label="日本の都道府県地図">
@@ -112,21 +112,19 @@ dialog{border:1px solid #ecc88d;border-radius:23px;width:min(420px,95vw);padding
 <g id="geo46" class="prefshape region8" role="button" tabindex="0" aria-label="沖縄"><title>沖縄</title><g transform="translate(1138 1178) scale(2.25) translate(-0.7544800000000578 -1686.9975200000001) translate(-542.3661 -311.44048)"><path d="m 586.18237,1998.438 1.77316,0.7073 0.77767,1.938 2.04546,0.02 1.6219,5.2644 -0.57069,1.3637 -0.10807,1.1 -1.65301,1.5417 -0.45416,2.3248 -0.805,0.3309 -0.16215,1.849 -1.74736,1.0254 0.10414,2.4398 -1.02524,0.5875 -6.22976,0.039 -0.89564,1.0721 0.1721,6.4123 -1.14598,0.5456 -2.54092,-0.1292 -1.34296,0.9114 -1.70115,0.526 -4.98429,4.7265 -1.96614,1.9581 -2.16253,-0.7128 h -3.08527 l -0.18288,5.5007 0.38134,0.9112 1.58952,0.8006 -1.15243,0.7419 -1.44907,0.7362 -2.51138,2.0339 -0.6802,1.0337 -0.88219,3.376 -0.22684,3.3399 0.0344,1.0029 -1.24668,1.081 0.58837,2.2662 -1.02823,2.1415 -2.10431,2.1271 -3.22398,-1.0358 -3.31455,-1.0763 -0.15156,-2.3532 -1.41523,-1.4827 1.73609,-1.2749 1.21585,-3.346 0.60076,-2.464 1.83044,-1.4916 1.42431,-0.9705 0.44352,-3.5294 -0.093,-3.8041 2.11013,-3.6902 1.87463,-0.7103 3.76427,-5.2977 2.39289,-0.3801 3.94976,-3.8569 1.57361,-1.3746 -2.35402,-1.005 -1.67934,-1.4813 -0.0617,-4.1431 -1.28166,-1.9555 2.53932,-0.7626 3.45001,0.7757 2.40736,-0.2546 1.96888,1.618 1.02647,0.8859 2.44177,-0.235 0.90718,-1.8723 1.79607,-2.0517 1.3414,-0.5259 2.79824,-3.0804 3.49135,-4.2646 1.10481,-2.015 0.14198,-3.3616 z"/></g><text class="pref-label" x="1200.7" y="1233.4">沖縄</text></g>
 </svg></div>
 <div id=legend><span><i class=hot></i>登録済み</span><span><i></i>未登録</span><span>県をタップで地方拡大</span></div></div><div id=grid></div></div>
-<div id=console><div class=line><a href="#shared" id=mode>共同入力へ</a><a hidden id=login href="./admin.html">ログイン</a><button id=manage disabled onclick="manage()">登録名を確認</button></div>
-<select id=pref aria-label="都道府県を選択"><option value="">地図をタップ または ここから選択</option></select>
-<form id=entry><input id=nick aria-label="リスナー名" required maxlength=48 placeholder="リスナー名" autocomplete=off enterkeyhint=done><button class=primary>登録</button></form>
+<div id=console><div class=line><a id=login href="./admin.html">管理者ログイン</a><button id=reconnect type=button>再接続</button><button id=manage disabled onclick="manage()">登録名を確認</button></div>
+<select id=pref disabled aria-label="都道府県を選択"><option value="">地図をタップ または ここから選択</option></select>
+<form id=entry><input id=nick disabled aria-label="リスナー名" required maxlength=48 placeholder="リスナー名" autocomplete=off enterkeyhint=done><button id=registerName class=primary disabled>登録</button></form>
 <div id=note role=status>コメントで教えてもらった県と名前を入力</div>
-<footer><span id=status>このブラウザに自動保存</span><div class=settings-actions><button id=editTitle onclick="editTitle47()">題名入力</button><button id=resetAllBtn class=reset-button onclick="resetAll()">一括初期化</button></div></footer>
+<footer><span id=status>サーバーへ接続中</span><div class=settings-actions><button id=editTitle disabled onclick="editTitle47()">題名入力</button><button id=resetAllBtn class=reset-button disabled onclick="resetAll()">一括初期化</button></div></footer>
 <nav class="cassore-menu-return" aria-label="配信メニュー"><a href="./menu.html">🍊 メニューに戻る</a></nav></div></main>
 <dialog id=box></dialog><div id=toast></div>
 <script src="./config.js"></script>
-<script>if(location.hash==='#shared')document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=id=>document.getElementById(id),box=$('box'),key='minna47-v1';
+const $=id=>document.getElementById(id),box=$('box');
 const areas='北海道:10,0,3,2 青森:10,2,2 岩手:11,3 宮城:11,4 秋田:10,3 山形:10,4 福島:10,5,2 茨城:12,6 栃木:11,6 群馬:10,6 埼玉:10,7 千葉:12,7,1,2 東京:11,7 神奈川:10,8,2 新潟:9,5 富山:8,6 石川:7,6 福井:6,6 山梨:9,7 長野:9,6 岐阜:8,7 静岡:9,8 愛知:8,8 三重:7,9 滋賀:7,7,1,2 京都:6,7 大阪:5,8 兵庫:5,7 奈良:6,8 和歌山:5,9,2 鳥取:4,7 島根:3,7 岡山:4,8 広島:3,8 山口:2,8 徳島:4,10 香川:4,9 愛媛:3,9 高知:3,10 福岡:2,9 佐賀:1,9 長崎:0,9,1,2 熊本:1,10 大分:2,10 宮崎:2,11 鹿児島:1,11 沖縄:11,10,2,2'.split(' ').map(s=>s.split(':'));
 let data={},timer;
-if(location.hash!=='#shared')try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{warn()}
-function warn(){$('status').textContent='保存できません。ブラウザ設定を確認してください'}
 function say(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2200)}
 function make(tag,t,parent,fn){let b=document.createElement(tag);b.textContent=t;parent.append(b);if(fn)b.onclick=fn;return b}
 
@@ -148,7 +146,7 @@ function mapZoom(){
  $('geo47').style.setProperty('--labelsize',Math.max(5,Math.max(w,h)*.035)+'px');
 }
 function selectMapPref(g){
- if(locked)return;
+ if(locked||!ready)return;
  $('regionpick').value=String(g.region);
  mapZoom();
  // Keep the enlarged map visible; on iPhone, focusing the input would open the keyboard.
@@ -166,56 +164,94 @@ let count=0,total=0;
 areas.forEach(([p],i)=>{let n=data[p]?.length||0,b=$('grid').children[i];b.classList.toggle('done',!!n);b.dataset.count=n;b.setAttribute('aria-label',p+' '+n+'人');const g=$('geo'+i);g.classList.toggle('done',!!n);g.setAttribute('aria-label',p+' '+n+'人');if(n)count++;total+=n})
 $('n').textContent=$('bar').value=count;$('left').textContent=47-count;$('num').textContent=total;
 $('caption').textContent=count===47?'全国制覇！': '全国制覇まで';}
-const shared=location.hash==='#shared',cfg=window.OMIKUJI_CONFIG||{},table='cassis_map47_v1';
-let db,rev=-1,busy=false,ready=false;
-const mode=$('mode'),statusLine=$('status');
+const cfg=window.OMIKUJI_CONFIG||{},table='cassis_map47_v1';
+let db,rev=-1,busy=false,ready=false,fetching=false,epoch=0,activeUser=null;
+const statusLine=$('status');
 function notice(t){$('note').textContent=t}
 function setStatus(t){statusLine.textContent=t}
+function setReady(value){
+ ready=value;
+ for(const id of ['pref','nick','registerName','editTitle','resetAllBtn','all'])$(id).disabled=!value;
+ $('lock').disabled=!value&&!locked;
+ $('manage').disabled=!value||!pref.value;
+ $('login').hidden=value;
+ $('reconnect').hidden=value;
+ $('geo47').classList.toggle('server-offline',!value);
+ if(!value)$('caption').textContent=rev<0?'サーバー未接続':'同期待ち（最新ではありません）';
+}
+function clearServer(){
+ data={};rev=-1;activeUser=null;
+ if(locked){locked=false;document.body.classList.toggle('locked',false);$('grid').inert=false;$('lock').textContent='表示専用'}
+ box.close();nick.value='';pick('',false);returnToNational();draw();
+ $('n').textContent='–';$('left').textContent='–';$('num').textContent='–';
+ showTitle47(defaultTitle47);setReady(false);
+}
 function accept(row){
- if(!row||!Number.isInteger(row.rev)||!row.entries)throw Error();
- for(const [p,names] of Object.entries(row.entries))if(!areas.some(([x])=>x===p)||!Array.isArray(names)||names.some(n=>typeof n!=='string'))throw Error();
- rev=row.rev;data=row.entries;draw();ready=true;
+ if(!row||!Number.isInteger(row.rev)||!row.entries||Array.isArray(row.entries)||typeof row.entries!=='object'||typeof row.title!=='string')throw Error('invalid row');
+ for(const [p,names] of Object.entries(row.entries))if(!areas.some(([x])=>x===p)||!Array.isArray(names)||names.some(n=>typeof n!=='string'))throw Error('invalid data');
+ rev=row.rev;data=row.entries;showTitle47(row.title);draw();setReady(true);
  $('manage').textContent=pref.value?pref.value+'の登録名（'+(data[pref.value]?.length||0)+'人）':'登録名を確認';
- setStatus('共同入力・同期済み')
+ setStatus('サーバー保存・同期済み');
 }
-async function refresh(){
- if(!db||busy||box.open||document.hidden)return;
- const before=rev;
+async function refresh(force=false){
+ if(!db||busy||fetching||box.open||(!force&&document.hidden))return;
+ fetching=true;
+ const attempt=epoch;
  try{
- const {data:row,error}=await db.from(table).select('rev,entries').eq('id',1).single();
- if(busy||box.open||rev!==before)return;
- if(error||!row)throw Error();
- if(row.rev>rev||!ready)accept(row);else setStatus('共同入力・同期済み');
- }catch{ready=false;setStatus('同期停止中');notice('管理画面でログインし、SQL設定と通信を確認してください。')}
-}
-async function commit(next){
- if(busy)return false;
- if(!shared){
- try{localStorage.setItem(key,JSON.stringify(next))}catch{warn();return false}
- data=next;draw();return true
+ const {data:sessionData,error:sessionError}=await db.auth.getSession();
+ if(attempt!==epoch||busy)return;
+ if(sessionError)throw sessionError;
+ const user=sessionData?.session?.user?.id;
+ if(!user){
+ clearServer();setStatus('管理者ログインが必要');notice('管理者ログインから既存のアカウントでログインしてください。');return;
  }
- if(!ready){alert('未同期です。管理者ログインとSQL設定を確認してください。');return false}
- busy=true;document.querySelector('main').inert=true;box.inert=true;setStatus('送信中…');
+ if(activeUser&&activeUser!==user)clearServer();
+ activeUser=user;
+ const before=rev;
+ const {data:row,error}=await db.from(table).select('rev,entries,title').eq('id',1).single();
+ if(attempt!==epoch||busy||box.open||rev!==before)return;
+ if(error||!row)throw error||Error();
+ if(row.rev!==rev||!ready){const wasReady=ready;accept(row);if(!wasReady)notice('コメントで教えてもらった県と名前を入力')}
+ else setStatus('サーバー保存・同期済み');
+ }catch{
+ if(attempt!==epoch||busy)return;
+ setReady(false);setStatus('サーバー接続を確認');notice('管理者権限・SQL設定・通信を確認し、再接続してください。');
+ }finally{fetching=false}
+}
+async function commit(next,nextTitle=title47){
+ if(busy)return false;
+ if(!ready){alert('サーバーに未接続です。ログインとSQL設定を確認してください。');return false}
+ busy=true;const attempt=epoch;
+ document.querySelector('main').inert=true;box.inert=true;setStatus('サーバー保存中…');
  try{
- let {data:row,error}=await db.from(table).update({entries:next,rev:rev+1}).eq('id',1).eq('rev',rev).select('rev,entries').maybeSingle();
+ let {data:row,error}=await db.from(table).update({entries:next,title:nextTitle,rev:rev+1}).eq('id',1).eq('rev',rev).select('rev,entries,title').maybeSingle();
+ if(attempt!==epoch)return false;
  if(error)throw error;
- if(!row){ready=false;box.close();setStatus('再取得中');alert('別の管理者が更新しました。同期後にもう一度操作してください。');return false}
+ if(!row){setReady(false);box.close();setStatus('再取得中');alert('別の端末で更新されました。同期後にもう一度操作してください。');return false}
  accept(row);return true
- }catch{ready=false;box.close();setStatus('再取得中');alert('保存を確認できません。同期後に一覧を確認してください。');return false}
- finally{busy=false;document.querySelector('main').inert=false;box.inert=false;if(!ready)void refresh()}
+ }catch{
+ if(attempt!==epoch)return false;
+ setReady(false);box.close();setStatus('保存結果を再確認中');alert('保存結果を確認できません。再接続後に一覧を確認してください。');return false
+ }finally{
+ busy=false;document.querySelector('main').inert=false;box.inert=false;
+ if(!ready)void refresh(true)
+ }
 }
 async function start(){
- if(!shared){draw();return}
- mode.textContent='端末用へ';mode.href='./japan47.html';setStatus('共同入力・接続中');
- $('login').hidden=false;
+ returnToNational();setReady(false);setStatus('サーバーへ接続中');
  try{
- if(!cfg.supabaseUrl||!cfg.supabaseAnonKey)throw Error();
+ if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase)throw Error();
  db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
- db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){data={};rev=-1;ready=false;box.close();draw();setStatus('ログインが必要です')}});
- await refresh();setInterval(refresh,4000);document.addEventListener('visibilitychange',refresh)
- }catch{setStatus('接続設定を確認');notice('ルーレットのconfig.jsと通信環境を確認してください。')}
+ db.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'||(activeUser&&session?.user?.id!==activeUser&&event==='SIGNED_IN')){
+ epoch++;clearServer();setStatus('管理者ログインが必要');notice('管理者ログインから接続してください。');
+ }
+ if(event==='SIGNED_IN')setTimeout(()=>refresh(true),0);
+ });
+ await refresh(true);setInterval(()=>refresh(),4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh(true)});
+ }catch{setReady(false);setStatus('接続設定を確認');notice('ルーレットのconfig.jsと通信環境を確認してください。')}
 }
-window.addEventListener('hashchange',()=>location.reload())
+$('reconnect').onclick=()=>{if(db)void refresh(true);else location.reload()};
 const styles47=['巫女','バレンタイン','ひな祭り','桜のお出かけ','新緑ピクニック','あじさい・梅雨','夏祭り・浴衣','夏のリゾート','お月見うさぎ','ハロウィン','秋のお出かけ','クリスマス'];
 const sheets47=['cassore-hair-01-03-lite.webp','cassore-hair-04-06-lite.webp','cassore-hair-07-09-lite.webp','cassore-hair-10-12-lite.webp'];
 const outfitKey47='cassore47-season-v1';
@@ -265,10 +301,10 @@ document.addEventListener('visibilitychange',()=>{if(monthMode47==='auto')wear47
 function head(t){box.innerHTML='<header><h2></h2><button aria-label="閉じる" onclick="box.close()">✕</button></header>';box.querySelector('h2').textContent=t;if(!box.open)box.showModal();box.scrollTop=0}
 
 function pick(p,focus){
-if(locked)return;
+if(locked||(p&&!ready))return;
 pref.value=p;
 areas.forEach(([name],i)=>{$('grid').children[i].classList.toggle('chosen',name===p);$('geo'+i).classList.toggle('chosen',name===p)});
-$('manage').disabled=!p;
+$('manage').disabled=!p||!ready;
 $('manage').textContent=p?p+'の登録名（'+(data[p]?.length||0)+'人）':'登録名を確認';
 $('note').textContent=p?p+'を選択中':'地図から都道府県を選択してください';
 if(p&&focus)nick.focus()
@@ -281,13 +317,14 @@ if(!v||data[p]?.includes(v)){$('note').textContent=v?'この県に同じ名前�
 if(!await commit({...data,[p]:[...(data[p]||[]),v]}))return;nick.value='';nick.blur();pick('',false);returnToNational();$('note').textContent='✓ '+p+' に '+v+' さんを登録しました';window.scrollTo(0,0)
 }
 function manage(){
+if(!ready||busy)return;
 let p=pref.value,a=data[p]||[];head(p+'　'+a.length+'人');
 if(!a.length)make('p','まだ登録されていません',box);
 a.forEach((v,i)=>{let r=make('div','',box);r.className='row';make('span',v,r);make('button','編集',r,()=>{head(p+'の登録名を編集');let f=make('form','',box),inp=make('input','',f);inp.value=v;inp.maxLength=48;inp.required=true;make('button','保存',f).className='primary';inp.focus();inp.oninput=()=>inp.setCustomValidity('');f.onsubmit=async e=>{e.preventDefault();let t=inp.value.trim();if(!t||a.some((s,j)=>s===t&&i!==j)){inp.setCustomValidity('空欄や同じ名前は登録できません');inp.reportValidity();return}if(await commit({...data,[p]:a.map((x,j)=>i===j?t:x)}))manage()}});make('button','削除',r,async()=>{if(confirm(v+'さんを削除しますか？')){if(!await commit({...data,[p]:a.filter((_,j)=>i!==j)}))return;pick(p,false);manage()}}).className='danger'})
 }
-function toggle(){pick('',false);locked=!locked;document.body.classList.toggle('locked',locked);$('grid').inert=locked;if(locked)$('regionpick').value='-1';mapZoom();$('lock').textContent=locked?'入力に戻る':'表示専用'}
-function list(){head('リスナー一覧');let q=make('input','',box);q.placeholder='県名・リスナー名で検索';q.style.marginTop='20px';let wrap=make('div','',box);q.oninput=()=>{wrap.replaceChildren();for(let [p] of areas){let a=data[p]||[];if(!a.length||![p,...a].some(s=>s.toLowerCase().includes(q.value.trim().toLowerCase())))continue;let r=make('div','',wrap);r.className='row';make('button',p+' '+a.length+'人',r,()=>{box.close();pick(p,false);manage()});make('span',a.join('、'),r)}if(!wrap.children.length)make('p',q.value?'該当する登録がありません':'地図からリスナーを登録しましょう',wrap)};q.oninput()}
-const defaultTitle47='47都道府県チャレンジ',titleKey47='cassore47-title-v1';
+function toggle(){if(!ready&&!locked)return;pick('',false);locked=!locked;document.body.classList.toggle('locked',locked);$('grid').inert=locked;if(locked)$('regionpick').value='-1';mapZoom();$('lock').textContent=locked?'入力に戻る':'表示専用'}
+function list(){if(!ready)return;head('リスナー一覧');let q=make('input','',box);q.placeholder='県名・リスナー名で検索';q.style.marginTop='20px';let wrap=make('div','',box);q.oninput=()=>{wrap.replaceChildren();for(let [p] of areas){let a=data[p]||[];if(!a.length||![p,...a].some(s=>s.toLowerCase().includes(q.value.trim().toLowerCase())))continue;let r=make('div','',wrap);r.className='row';make('button',p+' '+a.length+'人',r,()=>{box.close();pick(p,false);manage()});make('span',a.join('、'),r)}if(!wrap.children.length)make('p',q.value?'該当する登録がありません':'地図からリスナーを登録しましょう',wrap)};q.oninput()}
+const defaultTitle47='47都道府県チャレンジ';
 let title47=defaultTitle47;
 function showTitle47(t){
  title47=String(t||'').trim().slice(0,40)||defaultTitle47;
@@ -296,14 +333,13 @@ function showTitle47(t){
  h.style.setProperty('--title-size',length>25?'15px':length>14?'16px':'clamp(16px,4.55vw,21px)');
  document.title=title47;
 }
-function saveTitle47(t){
+async function saveTitle47(t){
  const next=String(t||'').trim().slice(0,40)||defaultTitle47;
- try{localStorage.setItem(titleKey47,next)}catch{warn();return false}
- showTitle47(next);return true
+ return commit(data,next)
 }
-try{showTitle47(localStorage.getItem(titleKey47))}catch{showTitle47(defaultTitle47)}
+showTitle47(defaultTitle47)
 function editTitle47(){
- if(locked||busy)return;
+ if(locked||busy||!ready)return;
  head('題名を入力');
  const f=make('form','',box);f.className='title-editor';
  const label=make('label','配信企画の題名',f);label.htmlFor='title47input';
@@ -313,15 +349,15 @@ function editTitle47(){
  const actions=make('div','',f);actions.className='dialog-actions';
  const cancel=make('button','キャンセル',actions,()=>box.close());cancel.type='button';
  make('button','題名を保存',actions).className='primary';
- f.onsubmit=e=>{e.preventDefault();if(!saveTitle47(inp.value)){help.textContent='題名を保存できません。ブラウザの保存設定を確認してください。';return}box.close();notice('✓ 題名を変更しました')};
+ f.onsubmit=async e=>{e.preventDefault();if(!await saveTitle47(inp.value)){help.textContent='題名を保存できません。サーバーへの接続を確認してください。';return}box.close();notice('✓ 題名を変更しました')};
  inp.focus();inp.select()
 }
 function resetAll(){
- if(locked||busy)return;
- head(shared?'共同データの一括初期化':'登録データの一括初期化');
+ if(locked||busy||!ready)return;
+ head('サーバー登録データの一括初期化');
  const num=Object.values(data).reduce((n,a)=>n+a.length,0);
  const filled=Object.values(data).filter(a=>a.length).length;
- const description=make('p',filled+'都道府県・'+num+'人の登録と地図の色をすべて消去します。元には戻せません。'+(shared?' 共同入力している管理者全員の登録データが初期化されます。':''),box);
+ const description=make('p',filled+'都道府県・'+num+'人の登録と地図の色をすべて消去します。元には戻せません。'+ ' すべての端末に反映されます。',box);
  description.className='reset-description';
  const label=make('label','',box);label.className='reset-option';
  const check=make('input','',label);check.type='checkbox';
@@ -329,10 +365,9 @@ function resetAll(){
  const actions=make('div','',box);actions.className='dialog-actions';
  make('button','キャンセル',actions,()=>box.close());
  const yes=make('button','一括初期化する',actions,async()=>{
- if(!await commit({}))return;
- const titleOK=!check.checked||saveTitle47(defaultTitle47);
+ if(!await commit({},check.checked?defaultTitle47:title47))return;
  nick.value='';pick('',false);$('regionpick').value='-1';mapZoom();box.close();
- notice(titleOK?'✓ 登録をすべて初期化しました':'登録は初期化しましたが、題名の保存に失敗しました');
+ notice('✓ サーバー上の登録をすべて初期化しました');
  });
  yes.className='danger-confirm';
 }
