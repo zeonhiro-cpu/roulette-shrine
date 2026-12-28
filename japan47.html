@@ -6,7 +6,7 @@ button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;paddi
 header,.row,.line,.stats{display:flex;align-items:center;justify-content:space-between;gap:7px}
 main>header{padding:9px 12px 8px;border-bottom:1px solid #f0d3a6;background:linear-gradient(110deg,#fff6dd,#ffe4bd);flex:none}h1{font-size:var(--title-size,clamp(16px,4.55vw,21px));margin:0;letter-spacing:-.045em;color:#773b22;flex:1;min-width:0;overflow-wrap:anywhere;text-wrap:balance;line-height:1.28}
 h1:before{content:'🍊 CASSIS ORANGE';display:block;font:800 10px/1.7 Arial,sans-serif;letter-spacing:2px;color:#a65c17}
-main>header button{flex-shrink:0;background:#fff9ed;border:1px solid #ebc381;padding:9px 11px;font-size:12px;border-radius:22px;white-space:nowrap}
+main>header [hidden]{display:none!important}main>header .login-link{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;font-size:14px;font-weight:850;white-space:nowrap;text-decoration:none;color:#fff;background:linear-gradient(135deg,#ff9b27,#da641a);border:1px solid #c25b17;border-radius:14px;box-shadow:0 2px #ad4f18}main>header .login-link:focus-visible{outline:2px solid #a6521a;outline-offset:3px}main>header button{flex-shrink:0;background:#fff9ed;border:1px solid #ebc381;padding:9px 11px;font-size:12px;border-radius:22px;white-space:nowrap}
 #map{flex:1;display:flex;flex-direction:column;padding:8px 10px 6px;gap:7px;min-height:0}
 #hero{border:1px solid #f4cd91;display:flex;border-radius:19px;min-height:143px;overflow:hidden;background:linear-gradient(135deg,#fff8e6,#ffe0aa);position:relative;flex:none;box-shadow:0 3px 10px #c4863320}
 .art{width:42%;aspect-ratio:1;flex:none;position:relative;overflow:hidden;border-right:1px solid #ffdfb1}
@@ -54,7 +54,7 @@ dialog{border:1px solid #ecc88d;border-radius:23px;width:min(420px,95vw);padding
 .cassore-menu-return a,#console .cassore-menu-return a{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:44px;max-width:100%;padding:8px 22px;border:1px solid #e2ac70;border-radius:14px;background:#fff5e6;color:#7d4224;font:700 14px/1.3 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;text-decoration:none;touch-action:manipulation}
 .cassore-menu-return a:focus-visible{outline:2px solid #db6e19;outline-offset:2px}
 </style>
-<main><header><h1 id=challengeTitle>47都道府県チャレンジ</h1><button id=all disabled onclick="list()">一覧</button><button id=lock disabled onclick="toggle()">表示専用</button></header>
+<main><header><h1 id=challengeTitle>47都道府県チャレンジ</h1><a id=login class="login-link" href="./japan47-login.html" aria-label="都道府県チャレンジにログイン">🔑 ログイン</a><button id=all hidden disabled onclick="list()">一覧</button><button id=lock hidden disabled onclick="toggle()">表示専用</button></header>
 <div id=map>
 <div id=hero><div class=art><div id=portrait47 class=portrait role=img></div><button id=costume onclick="choose47()">衣装</button></div><div class=score><div id=caption>全国制覇まで</div><div class=big>あと<strong id=left>–</strong>県</div><progress id=bar max=47 value=0></progress><div class=stats><span>達成 <span id=n>–</span> / 47</span><span>参加 <span id=num>–</span>人</span></div></div></div>
 <div id=atlas><div class=mapbar><b>🗾 日本地図</b><div class="map-tools"><button id="mapHome" type="button" hidden>全国に戻る</button><select id=regionpick aria-label="地方を拡大"><option value="-1">全国</option><option value="0">北海道</option><option value="1">東北</option><option value="2">関東</option><option value="3">中部</option><option value="4">近畿</option><option value="5">中国</option><option value="6">四国</option><option value="7">九州</option><option value="8">沖縄</option></select></div></div><div class=mapwrap>
@@ -114,7 +114,7 @@ dialog{border:1px solid #ecc88d;border-radius:23px;width:min(420px,95vw);padding
 <g id="geo46" class="prefshape region8" role="button" tabindex="0" aria-label="沖縄"><title>沖縄</title><g transform="translate(1138 1178) scale(2.25) translate(-0.7544800000000578 -1686.9975200000001) translate(-542.3661 -311.44048)"><path d="m 586.18237,1998.438 1.77316,0.7073 0.77767,1.938 2.04546,0.02 1.6219,5.2644 -0.57069,1.3637 -0.10807,1.1 -1.65301,1.5417 -0.45416,2.3248 -0.805,0.3309 -0.16215,1.849 -1.74736,1.0254 0.10414,2.4398 -1.02524,0.5875 -6.22976,0.039 -0.89564,1.0721 0.1721,6.4123 -1.14598,0.5456 -2.54092,-0.1292 -1.34296,0.9114 -1.70115,0.526 -4.98429,4.7265 -1.96614,1.9581 -2.16253,-0.7128 h -3.08527 l -0.18288,5.5007 0.38134,0.9112 1.58952,0.8006 -1.15243,0.7419 -1.44907,0.7362 -2.51138,2.0339 -0.6802,1.0337 -0.88219,3.376 -0.22684,3.3399 0.0344,1.0029 -1.24668,1.081 0.58837,2.2662 -1.02823,2.1415 -2.10431,2.1271 -3.22398,-1.0358 -3.31455,-1.0763 -0.15156,-2.3532 -1.41523,-1.4827 1.73609,-1.2749 1.21585,-3.346 0.60076,-2.464 1.83044,-1.4916 1.42431,-0.9705 0.44352,-3.5294 -0.093,-3.8041 2.11013,-3.6902 1.87463,-0.7103 3.76427,-5.2977 2.39289,-0.3801 3.94976,-3.8569 1.57361,-1.3746 -2.35402,-1.005 -1.67934,-1.4813 -0.0617,-4.1431 -1.28166,-1.9555 2.53932,-0.7626 3.45001,0.7757 2.40736,-0.2546 1.96888,1.618 1.02647,0.8859 2.44177,-0.235 0.90718,-1.8723 1.79607,-2.0517 1.3414,-0.5259 2.79824,-3.0804 3.49135,-4.2646 1.10481,-2.015 0.14198,-3.3616 z"/></g><text class="pref-label" x="1200.7" y="1233.4">沖縄</text></g>
 </svg></div>
 <div id=legend><span><i class=hot></i>登録済み</span><span><i></i>未登録</span><span>県をタップで地方拡大</span></div></div><div id=grid></div></div>
-<div id=console><div class=line><a id=login href="./admin.html">管理者ログイン</a><button id=reconnect type=button>再接続</button><button id=manage disabled onclick="manage()">登録名を確認</button><button id=editComment disabled onclick="editComment47()">地図コメント</button></div>
+<div id=console><div class=line><button id=reconnect type=button>再接続</button><button id=manage disabled onclick="manage()">登録名を確認</button><button id=editComment disabled onclick="editComment47()">地図コメント</button></div>
 <select id=pref disabled aria-label="都道府県を選択"><option value="">地図をタップ または ここから選択</option></select>
 <form id=entry><input id=nick disabled aria-label="リスナー名" required maxlength=48 placeholder="リスナー名" autocomplete=off enterkeyhint=done><button id=registerName class=primary disabled>登録</button></form>
 <div id=note role=status>コメントで教えてもらった県と名前を入力</div>
@@ -177,6 +177,8 @@ function setReady(value){
  $('lock').disabled=!value&&!locked;
  $('manage').disabled=!value||!pref.value;
  $('login').hidden=value;
+ $('all').hidden=!value;
+ $('lock').hidden=!value&&!locked;
  $('reconnect').hidden=value;
  $('geo47').classList.toggle('server-offline',!value);
  if(!value)$('caption').textContent=rev<0?'サーバー未接続':'同期待ち（最新ではありません）';
@@ -205,7 +207,7 @@ async function refresh(force=false){
  if(sessionError)throw sessionError;
  const user=sessionData?.session?.user?.id;
  if(!user){
- clearServer();setStatus('管理者ログインが必要');notice('管理者ログインから既存のアカウントでログインしてください。');return;
+ clearServer();setStatus('管理者ログインが必要');notice('画面右上の「ログイン」から入力を開始してください。');return;
  }
  if(activeUser&&activeUser!==user)clearServer();
  activeUser=user;
@@ -217,7 +219,7 @@ async function refresh(force=false){
  else setStatus('サーバー保存・同期済み');
  }catch{
  if(attempt!==epoch||busy)return;
- setReady(false);setStatus('サーバー接続を確認');notice('管理者権限・SQL設定・通信を確認し、再接続してください。');
+ setReady(false);setStatus('サーバー接続を確認');notice(activeUser?'ログイン済みです。都道府県用SQL・管理者権限・通信を確認し、再接続してください。':'右上のログイン、または通信を確認して再接続してください。');
  }finally{fetching=false}
 }
 async function commit(next,nextTitle=title47,nextComment=mapComment47){
@@ -246,7 +248,7 @@ async function start(){
  db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
  db.auth.onAuthStateChange((event,session)=>{
  if(event==='SIGNED_OUT'||(activeUser&&session?.user?.id!==activeUser&&event==='SIGNED_IN')){
- epoch++;clearServer();setStatus('管理者ログインが必要');notice('管理者ログインから接続してください。');
+ epoch++;clearServer();setStatus('管理者ログインが必要');notice('画面右上の「ログイン」から入力を開始してください。');
  }
  if(event==='SIGNED_IN')setTimeout(()=>refresh(true),0);
  });

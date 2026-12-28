@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffead0">
+<title>都道府県チャレンジ ログイン</title>
+<style>
+*{box-sizing:border-box}html{background:#ffe9ce}body{margin:0;color:#643521;background:radial-gradient(ellipse at top,#fff9e8,#ffe9ce);min-height:100svh;font:600 15px/1.6 -apple-system,"Hiragino Sans","Yu Gothic",sans-serif}main{max-width:480px;min-height:100svh;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;gap:15px;margin-bottom:22px}header img{width:84px;height:84px;object-fit:cover;object-position:50% 31%;border-radius:24px;border:2px solid #f1c38b}small{font:800 10px/1.4 Arial,sans-serif;letter-spacing:2px;color:#b46722}h1{font-size:clamp(21px,5.8vw,26px);margin:4px 0 0;line-height:1.35;color:#773b22}.panel{background:#fffdf6;border:1px solid #edcb98;border-radius:24px;padding:22px 18px;box-shadow:0 5px 18px #d48a2620}h2{margin:0 0 6px;font-size:21px}p{margin:8px 0;color:#845a39;font-size:13px}form{display:grid;gap:14px;margin-top:22px}label{display:grid;gap:6px;font-size:14px;font-weight:750}input,button{font:inherit;border:1px solid #e8c18a;border-radius:12px;min-height:48px;padding:12px;color:#643521;width:100%}input{font-size:16px;background:#fff}input:focus,button:focus-visible,a:focus-visible{outline:2px solid #da7d28;outline-offset:2px}button{border-color:#c15f1a;background:linear-gradient(135deg,#ffa62d,#e87520);color:white;font-weight:800;cursor:pointer;box-shadow:0 2px #bc5a1b}button:disabled{opacity:.5;cursor:default}#login-status{min-height:24px;color:#9b461e;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}nav a{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:44px;border:1px solid #e5b87b;border-radius:12px;background:#fff8e9;color:#975422;text-decoration:none;padding:8px 13px;font-size:14px}noscript{color:#9b461e}
+</style>
+</head>
+<body>
+<main>
+<header><img src="./cassore47.webp" alt="" onerror="this.hidden=true"><div><small>🍊 CASSIS ORANGE</small><h1>47都道府県<br>チャレンジ</h1></div></header>
+<section class="panel">
+<h2>都道府県チャレンジにログイン</h2>
+<p>いつもの管理者アカウントでログインしてください。ログイン後は都道府県チャレンジへ自動で戻ります。</p>
+<form id="login-form" method="post">
+<label>アカウント名・メールアドレス<input id="account" name="account" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" maxlength="254" required></label>
+<label>パスワード<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+<button id="submit-login" type="submit" disabled>ログインして都道府県へ</button>
+</form>
+<p id="login-status" role="status" aria-live="polite">接続を確認しています…</p>
+<noscript>ログインするにはJavaScriptを有効にしてください。</noscript>
+</section>
+<nav aria-label="戻る"><a href="./japan47.html">都道府県に戻る</a><a href="./menu.html">🍊 メニューに戻る</a></nav>
+</main>
+<script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id),status=t=>$('login-status').textContent=t;
+const cfg=window.OMIKUJI_CONFIG||{};
+const domain="@omikuji.example.com";
+function emailFor(raw){
+ const value=raw.trim().toLowerCase();
+ if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value))return value;
+ if(/^[a-z0-9][a-z0-9_-]{2,31}$/.test(value))return value+domain;
+ return null;
+}
+let client,busy=true,navigating=false;
+function setBusy(v){busy=v;$('submit-login').disabled=v}
+function go(){
+ navigating=true;
+ $('password').value='';
+ status('ログインできました。都道府県へ戻ります…');
+ location.replace('./japan47.html');
+}
+async function verifyManager(){
+ const {data:authData,error:authError}=await client.auth.getUser();
+ const user=authData?.user;
+ if(authError||!user?.id){status('ログイン状態を確認できません。もう一度お試しください。');return false}
+ const {data:membership,error}=await client.from('omikuji_admins').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(error){status('管理者権限の確認に失敗しました。Supabaseの設定と通信を確認してください。');return false}
+ if(!membership||membership.user_id!==user.id){status('このアカウントには管理者権限がありません。管理者アカウントでログインしてください。');return false}
+ return true;
+}
+$('login-form').addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(busy||!client||navigating)return;
+ const email=emailFor($('account').value),password=$('password').value;
+ if(!email||!password){status('アカウント名またはメールアドレスとパスワードを入力してください。');return}
+ setBusy(true);status('ログインしています…');
+ try{
+ const {error}=await client.auth.signInWithPassword({email,password});
+ if(error){status('ログインできませんでした。アカウント名とパスワードを確認してください。');return}
+ if(await verifyManager())go();
+ }catch{status('通信に失敗しました。もう一度お試しください。')}
+ finally{$('password').value='';if(!navigating)setBusy(false)}
+});
+try{
+ if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||cfg.supabaseUrl.startsWith('YOUR_')||cfg.supabaseAnonKey.startsWith('YOUR_')||!window.supabase)throw Error();
+ client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+ const {data,error}=await client.auth.getSession();
+ if(error){status('ログイン状態を確認できません。アカウントを入力してお試しください。');}
+ else if(data?.session){if(await verifyManager())status('すでに管理者ログイン済みです。下の「都道府県に戻る」から戻れます。別アカウントに変更する場合は入力してください。')}
+ else status('アカウント名とパスワードを入力してください。');
+}catch{status(client?'通信を確認し、ログインをお試しください。':'接続できません。config.js と通信環境を確認してください。')}
+finally{if(!navigating)setBusy(!client)}
+})();
+</script>
+</body>
+</html>
