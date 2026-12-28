@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7c2759">
   <title>カシスオレンジのルーレット</title>
+<meta name="apple-mobile-web-app-title" content="ルーレット🍊">
+<link rel="apple-touch-icon" sizes="180x180" href="./cassore-roulette-icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="./cassore-roulette-icon.png">
+
   <link rel="stylesheet" href="style-v6.css">
   <link rel="stylesheet" href="roulette-v21.css">
   <style>
@@ -23,6 +27,23 @@
 .cassore-menu-return{display:flex;justify-content:center;align-items:center;padding:5px 12px 10px;box-sizing:border-box;flex:none}
 .cassore-menu-return a,#console .cassore-menu-return a{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:44px;max-width:100%;padding:8px 22px;border:1px solid #e2ac70;border-radius:14px;background:#fff5e6;color:#7d4224;font:700 14px/1.3 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;text-decoration:none;touch-action:manipulation}
 .cassore-menu-return a:focus-visible{outline:2px solid #db6e19;outline-offset:2px}
+</style>
+
+<style id="cassore-page-icon-style">
+.cassore-menu-return{gap:7px;padding-inline:8px;flex-wrap:nowrap}
+.cassore-menu-return a,#console .cassore-menu-return a,.cassore-menu-return #cassore-page-install{flex:1;min-width:0;margin:0;min-height:44px;padding:7px 6px;white-space:nowrap;font:700 clamp(11px,3.2vw,14px)/1.25 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;box-sizing:border-box}
+.cassore-menu-return #cassore-page-install{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #d9a262;border-radius:14px;background:#fff5e6;color:#7d4224;box-shadow:none;cursor:pointer;touch-action:manipulation}
+#cassore-page-install img{display:block;width:27px;height:27px;object-fit:contain;border-radius:7px;flex:none}
+#cassore-page-install:focus-visible{outline:2px solid #db6e19;outline-offset:2px}
+#cassore-page-install-help{width:min(390px,calc(100% - 32px));max-height:85dvh;overflow:auto;padding:22px;box-sizing:border-box;border:1px solid #e6bd91;background:#fffaf1;color:#63354b;border-radius:23px;box-shadow:0 10px 40px #512a4238;font:600 14px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;text-align:left}
+#cassore-page-install-help::backdrop{background:rgba(64,25,42,.5)}
+#cassore-page-install-help h2{margin:12px 0 7px;font-size:20px;text-align:center;line-height:1.4;color:#63354b}
+#cassore-page-install-help .cassore-icon-preview{display:block;position:static;width:90px;height:90px;object-fit:contain;margin:0 auto;border-radius:21px;box-shadow:0 4px 10px #92562a33}
+#cassore-page-install-help p{margin:9px 0;font-size:13px;line-height:1.6;color:#80576a;text-align:left}
+#cassore-page-install-help ol{padding-left:1.5em;margin:14px 0;line-height:1.7;list-style:decimal}
+#cassore-page-install-help li{margin:9px 0;list-style:decimal}
+#cassore-page-install-help form{display:block;margin:12px 0 0}
+#cassore-page-install-help .cassore-help-close{display:block;width:100%;border:0;border-radius:13px;background:#8d3154;color:#fff;min-height:44px;padding:10px;font:inherit;text-shadow:none;cursor:pointer}
 </style>
 </head>
 <body class="roulette-body">
@@ -91,8 +112,29 @@
         </div>
       </section>
       <footer><span>カシオレ · Ver.2.3</span><a href="admin.html">管理画面</a></footer>
-      <nav class="cassore-menu-return" aria-label="配信メニュー"><a href="./menu.html">🍊 メニューに戻る</a></nav>
+      <nav class="cassore-menu-return" aria-label="配信メニュー"><a href="./menu.html">🍊 メニューに戻る</a><button type="button" id="cassore-page-install" aria-haspopup="dialog" aria-controls="cassore-page-install-help"><img src="./cassore-roulette-icon.png" alt="">ホーム画面に追加</button></nav>
     </div>
   </main>
+
+<dialog id="cassore-page-install-help" aria-labelledby="cassore-page-install-title">
+<img class="cassore-icon-preview" src="./cassore-roulette-icon.png" alt="ルーレット専用アイコン">
+<h2 id="cassore-page-install-title">ホーム画面に追加</h2>
+<p>このアイコンから「ルーレット」を直接開けます。</p>
+<ol>
+<li>このページを<strong>Safari</strong>で開く</li>
+<li>Safariの<strong>共有（□↑）</strong>を押す（ページメニュー内にある場合もあります）</li>
+<li><strong>「ホーム画面に追加」</strong>を選ぶ</li>
+<li>名前を確認して、右上の<strong>「追加」</strong>を押す</li>
+</ol>
+<p>※追加するときは、このページを表示したまま操作してください。「ホーム画面に追加」が見つからない場合は共有メニューを下にスクロールし、「アクションを編集」を確認してください。</p>
+<form method="dialog"><button type="submit" class="cassore-help-close">閉じる</button></form>
+</dialog>
+<script>
+(() => {
+ const button = document.getElementById('cassore-page-install');
+ const help = document.getElementById('cassore-page-install-help');
+ button.addEventListener('click', () => help.showModal());
+})();
+</script>
 </body>
 </html>
